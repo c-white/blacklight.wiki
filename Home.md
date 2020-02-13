@@ -5,3 +5,5 @@ The code is currently under development and highly experimental. Use at your own
 The purpose of blacklight is to take GRMHD simulations (currently those made with [Athena++](https://github.com/PrincetonUniversity/athena-public-version)) and model synchrotron emission from the plasma as it would appear to an observer. The result can be images like the one below:
 
 ![raytracing example](images/blacklight.png)
+
+This code is released into the public domain.
