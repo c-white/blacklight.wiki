@@ -2,7 +2,7 @@
 
 **Getting Started**
 
-* Installation
+* [[Installation]]
 * Quick Start
 
 **User Guide**
