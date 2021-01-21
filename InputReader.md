@@ -15,3 +15,5 @@ Internal functions are all meant to assist in parsing the input file and interpr
 - `ReadCamera`
 - `ReadFrequencyNormalization`
 - `ReadRayTerminate`
+
+Inputs are read in serial by a single thread.
