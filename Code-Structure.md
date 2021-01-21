@@ -16,7 +16,7 @@ main(int argc, char *argv[])
 
 [`InputReader`][InputReader] processes the input file given as the only argument to the executable.
 
-[`AthenaReader`][AthenaReader], used only when dealing with simulation data (`model_type = simulation` in the input file), reads the necessary Athena++ data from its [HDF5 (.athdf) format](https://github.com/PrincetonUniversity/athena/wiki/HDF5-Format).
+[`AthenaReader`][AthenaReader], used only when dealing with simulation data (`model_type = simulation` in the input file), reads the necessary Athena++ data from its [HDF5 (.athdf) format](https://github.com/PrincetonUniversity/athena-public-version/wiki/HDF5-Format).
 
 [`RayTracer`][RayTracer] does the bulk of the computation, including defining the camera, integrating geodesics, populating sample points along those geodesics with simulation or formula values, and integrating the radiative transfer equation.
 
