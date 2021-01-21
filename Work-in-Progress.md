@@ -1,5 +1,6 @@
-The following is a list of planned improvements to the code, in no particular order:
+The following is a list of planned improvements to the code, in rough order of priority:
 
+- Apply units to plotting output.
 - Make use of other compilers as simple as possible.
 - Add nonthermal electrons.
 - Add polarized transport.
