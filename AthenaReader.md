@@ -22,3 +22,5 @@ Read()
   └→SetHDF5{Float|Int}Array(...)
     └→ReadHDF5DataspaceDims(...)
 ```
+
+Small parts of this class &ndash; those dealing with reordering bytes according to endianness &ndash; take advantage of multiple threads to run in parallel.
