@@ -1,11 +1,11 @@
-**[[Home]]**
+#### [[Home]]
 
-**Getting Started**
+#### Getting Started
 
 - [[Installation]]
-- Quick Start
+- [[Quick Start]]
 
-**User Guide**
+#### User Guide
 
 - Background and Introduction
 - Compiling and Running
@@ -18,9 +18,10 @@
 - Visualization
 - [[Work in Progress]]
 
-**Numerical Details**
+#### Code Details
 
 - Exact Camera Definition
 - Geodesic Integration
 - Radiative Transfer Integration
 - Performance
+- Code Structure
