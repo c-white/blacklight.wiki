@@ -12,7 +12,7 @@ make -j
 
 #### 2a. Formula
 
-Take a look at `input/quick_formula.input`. These are all the parameters needed to reproduce Test 1 from the EHT code comparison paper, [2020 ApJ 897 148](https://doi.org/10.3847/1538-4357/ab96c6). The physical scenario is exactly the same and the camera follows the given specification (though this is not 100% complete). Rays terminate when within 5&nbsp;&times;&nbsp;10<sup>-4</sup>&nbsp;<var>r</var><sub>g</sub> of the horizon; the paper specifies 1&nbsp;&times;&nbsp;10<sup>-4</sup>&nbsp;<var>r</var><sub>g</sub> but uses different values in practice; going further is computationally expensive and has negligible effect on the results.
+Take a look at `input/quick_formula.input`. These are all the parameters needed to reproduce Test 1 from the EHT code comparison paper, [2020 ApJ 897 148](https://doi.org/10.3847/1538-4357/ab96c6). The physical scenario is exactly the same and the camera follows the given specification (though this is not 100% complete). Rays terminate when within 5&nbsp;&times;&nbsp;10<sup>&minus;4</sup>&nbsp;<var>r</var><sub>g</sub> of the horizon; the paper specifies 1&nbsp;&times;&nbsp;10<sup>&minus;4</sup>&nbsp;<var>r</var><sub>g</sub> but uses different values in practice; going further is computationally expensive and has negligible effect on the results.
 
 You might want to edit the `num_threads` parameter to match what is available on your system.
 
