@@ -20,7 +20,7 @@ main(int argc, char *argv[])
 
 [`RayTracer`][RayTracer] does the bulk of the computation, including defining the camera, integrating geodesics, populating sample points along those geodesics with simulation or formula values, and integrating the radiative transfer equation.
 
-[`OutputWriter`][OutputReader] simply writes the resulting array to a file, either as a binary dump or as a NumPy .npy file.
+[`OutputWriter`][OutputReader] simply writes the resulting array to a file, either as a binary dump or as a NumPy .npy or .npz file.
 
 Each of the above classes is almost entirely self-contained. One class might read a large array belonging to another, in order to prevent unnecessary copying, but otherwise each operates only on internal values initialized during construction. The only other classes in the code are the simple exception and warning classes `BlacklightException` and `BlacklightWarning`, as well as a multidimensional `Array` class similar to but simpler than Athena++'s `AthenaArray`.
 
