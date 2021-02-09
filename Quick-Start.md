@@ -46,20 +46,20 @@ You can use any Athena++ HDF5 output file under the following conditions:
 
 #### 3a. Description of outputs
 
-Output files (e.g. `output/quick_formula.npy` or `output/quick_simulation.npy`) contain arrays in standard Python NumPy format. The array is in (<var>y</var>, <var>x</var>) order: the first coordinate runs from bottom to top, while the second runs from left to right. The pixel values are brightness temperature in K. At present, there is no other data output.
+Output files (e.g. `output/quick_formula.npy` or `output/quick_simulation.npy`) contain arrays in standard Python NumPy .npy format. The array is in (<var>y</var>, <var>x</var>) order: the first coordinate runs from bottom to top, while the second runs from left to right. The pixel values are specific intensity in erg s<sup>&minus;1</sup> cm<sup>&minus;2</sup> sr<sup>&minus;1</sup> Hz<sup>&minus;1</sup>. This format does not save any additional data.
 
 #### 3b. Calculating total flux
 
 A convenience script for getting a total flux is included in `scripts/`. This can be applied to the formula output from step 2a as follows:
 
 ```
-scripts/calculate_flux.py output/quick_formula.npy 4.063e6 7.778e3 30.0 2.3e11
+scripts/calculate_flux.py output/quick_formula.npy -m 4.063e6 -d 7.778e3 -w 30.0
 ```
 
-Here `4.063e6` is an approximation to the mass in solar masses corresponding to <var>r</var><sub>g</sub>&nbsp;=&nbsp;6&nbsp;&times;&nbsp;10<sup>11</sup>&nbsp;cm, `7.778e3` is an approximation to the prescribed distance in parsecs of 2.4&nbsp;&times;&nbsp;10<sup>22</sup>&nbsp;cm, `30.0` is `im_width` from the input file, and `2.3e11` is `im_freq` from the input file. The result should be
+Here `4.063e6` is an approximation to the mass in solar masses corresponding to <var>r</var><sub>g</sub>&nbsp;=&nbsp;6&nbsp;&times;&nbsp;10<sup>11</sup>&nbsp;cm, `7.778e3` is an approximation to the prescribed distance in parsecs of 2.4&nbsp;&times;&nbsp;10<sup>22</sup>&nbsp;cm, and `30.0` is `im_width` from the input file. The result should be
 
 ```
-F_nu = 1.6595019198363992 Jy
+F_nu = 1.6595019198363996 Jy
 ```
 
 (The code comparison paper has results ranging from 1.6465&nbsp;Jy to 1.6694&nbsp;Jy.)
@@ -72,4 +72,4 @@ Another convenience script can be used to make a quick plot of the data:
 scripts/plot_image.py output/quick_formula.npy plots/quick_formula.png
 ```
 
-`quick_formula.png` will then be a plot of brightness temperature. Currently the axes in this plot only count pixels.
+`quick_formula.png` will then be a plot of specific intensity. Currently, when using .npy files, the axes in this plot only count pixels.
