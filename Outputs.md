@@ -1,0 +1,23 @@
+Blacklight currently supports 3 output types, as specified by the `output_format` parameter: .npz files, .npy. files, and raw data dumps.
+
+In all cases, the primary data product is a 2D array of intensities, given in CGS units (erg s<sup>&minus;1</sup> cm<sup>&minus;2</sup> sr<sup>&minus;1</sup> Hz<sup>&minus;1</sup>). The first index corresponds to the vertical coordinate, running from bottom to top; the second (contiguous) index runs from left to right. With this identification, cameras off the z-axis that are pointed at the black hole with `im_rot = 0.0` will have the +z-axis (the north spin axis for positive spins) project onto the up direction of the image.
+
+### NumPy .npz outputs
+
+The most complete output is selected with `output_format = npz`. This will write a single NumPy .npz file containing the main image array (key: `'image'`) and some minimal metadata.
+
+If `output_camera` is set to true, a corresponding array detailing the camera will be included. For `im_camera = plane` this will be named `'im_pos'`, with the third axis being the Cartesian Kerr&ndash;Schild coordinates <var>(t, x, y, z)</var> of the rays at the camera. For `im_camera = pinhole` this will be named `'im_dir'`, and it will contain the covariant momenta of the rays at the camera. In either case, `'im_width'` will be the input file value, and `'mass_mun'` will be the black hole mass in solar masses.
+
+This output is currently only supported on little-endian machines.
+
+### NumPy .npy outputs
+
+If `output_format = npy` is chosen, the output file will by a NumPy .npy file. This format can only contain a single array, and so it will only include the intensities.
+
+This output is currently only supported on little-endian machines.
+
+### Raw outputs
+
+One can select `output_format = raw` to make a raw data dump of the intensity array. The file will contain the packed double-precision binary data in the endianness of the machine, with nothing else.
+
+This is currently the only output format to work correctly on big-endian machines.
