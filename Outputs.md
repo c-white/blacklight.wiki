@@ -6,7 +6,9 @@ In all cases, the primary data product is a 2D array of intensities, given in CG
 
 The most complete output is selected with `output_format = npz`. This will write a single NumPy .npz file containing the main image array (key: `'image'`) and some minimal metadata.
 
-If `output_camera` is set to true, a corresponding array detailing the camera will be included. For `im_camera = plane` this will be named `'im_pos'`, with the third axis being the Cartesian Kerr&ndash;Schild coordinates <var>(t, x, y, z)</var> of the rays at the camera. For `im_camera = pinhole` this will be named `'im_dir'`, and it will contain the covariant momenta of the rays at the camera. In either case, `'im_width'` will be the input file value, and `'mass_mun'` will be the black hole mass in solar masses.
+If `output_params` is set to true, several additinoal singleton arrays will be included. `'image_width'` and `'image_frequency'` will contain the corresponding input file values, and `'mass_mun'` will be the black hole mass in solar masses.
+
+If `output_camera` is set to true, a corresponding array detailing the camera will be included. For `im_camera = plane` this will be named `'image_position'`, with the third axis being the Cartesian Kerr&ndash;Schild coordinates <var>(t, x, y, z)</var> of the rays at the camera. For `image_camera = pinhole` this will be named `'image_direction'`, and it will contain the covariant momenta of the rays at the camera.
 
 This output is currently only supported on little-endian machines.
 
