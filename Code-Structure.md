@@ -1,11 +1,12 @@
 For anyone seeking to modify Blacklight, or to fully understand what it is doing, here is an overview of the structure of the code.
 
-There are 4 primary classes (actually structs) that do all the work: [`InputReader`][InputReader], [`AthenaReader`][AthenaReader], [`RayTracer`][RayTracer], and [`OutputReader`][OutputReader]. Each class is only instantiated once, and each has only one function intended to be called externally. The 4 constructors and 4 top-level functions are called in sequence by `main`:
+There are 4 primary classes (actually structs) that do all the work: [`InputReader`][InputReader], [`AthenaReader`][AthenaReader], [`RayTracer`][RayTracer], and [`OutputReader`][OutputReader]. Each class will only have one instantiation at a time, and each has only one or two functions intended to be called externally. The constructors and top-level functions are called in sequence by `main`, where the code loops over all but the first two calls in the case of multiple files being processed:
 
 ```
 main(int argc, char *argv[])
 ├→InputReader::InputReader(const std::string input_file_)
 ├→InputReader::Read()
+├→InputReader::AdjustFileNames(int index)
 ├→AthenaReader::AthenaReader(const InputReader *p_input_reader)
 ├→AthenaReader::Read()
 ├→RayTracer::RayTracer(const InputReader *p_input_reader, const AthenaReader *p_athena_reader)
