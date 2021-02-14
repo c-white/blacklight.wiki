@@ -12,6 +12,7 @@ Internal functions are all meant to assist in parsing the input file and interpr
 - `ReadModelType`
 - `ReadOutputFormat`
 - `ReadCoordinates`
+- `ReadPlasmaModel`
 - `ReadCamera`
 - `ReadFrequencyNormalization`
 - `ReadRayTerminate`
