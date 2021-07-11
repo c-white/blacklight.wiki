@@ -1,6 +1,6 @@
 Blacklight currently supports 3 output types, as specified by the `output_format` parameter: .npz files, .npy. files, and raw data dumps.
 
-In all cases, the primary data product is a 2D array of intensities, given in CGS units (erg s<sup>&minus;1</sup> cm<sup>&minus;2</sup> sr<sup>&minus;1</sup> Hz<sup>&minus;1</sup>). The first index corresponds to the vertical coordinate, running from bottom to top; the second (contiguous) index runs from left to right. With this identification, cameras off the z-axis that are pointed at the black hole with `im_rot = 0.0` will have the +z-axis (the north spin axis for positive spins) project onto the up direction of the image.
+In all cases, the primary data product is either a 2D array of unpolarized intensities or a 3D array of Stokes parameters, given in CGS units (erg s<sup>&minus;1</sup> cm<sup>&minus;2</sup> sr<sup>&minus;1</sup> Hz<sup>&minus;1</sup>). In the latter case the first index corresponds to Stokes <var>I</var>, <var>Q</var>, <var>U</var>, or <var>V</var>. The second to last index corresponds to the vertical coordinate, running from bottom to top; the last (contiguous) index runs from left to right. With this identification, cameras off the z-axis that are pointed at the black hole with `im_rot = 0.0` will have the +z-axis (the north spin axis for positive spins) project onto the up direction of the image.
 
 ### NumPy .npz outputs
 
@@ -14,7 +14,7 @@ This output is currently only supported on little-endian machines.
 
 ### NumPy .npy outputs
 
-If `output_format = npy` is chosen, the output file will by a NumPy .npy file. This format can only contain a single array, and so it will only include the intensities.
+If `output_format = npy` is chosen, the output file will by a NumPy .npy file. This format can only contain a single array, and so it will only include the pixel values.
 
 This output is currently only supported on little-endian machines.
 
