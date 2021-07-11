@@ -59,7 +59,7 @@ scripts/calculate_flux.py output/quick_formula.npy -m 4.063e6 -d 7.778e3 -w 30.0
 Here `4.063e6` is an approximation to the mass in solar masses corresponding to <var>r</var><sub>g</sub>&nbsp;=&nbsp;6&nbsp;&times;&nbsp;10<sup>11</sup>&nbsp;cm, `7.778e3` is an approximation to the prescribed distance in parsecs of 2.4&nbsp;&times;&nbsp;10<sup>22</sup>&nbsp;cm, and `30.0` is `im_width` from the input file. The result should be
 
 ```
-F_nu = 1.6595019198363996 Jy
+F_nu = 1.6595017528471687 Jy
 ```
 
 (The code comparison paper has results ranging from 1.6465&nbsp;Jy to 1.6694&nbsp;Jy.)
@@ -72,4 +72,4 @@ Another convenience script can be used to make a quick plot of the data:
 scripts/plot_image.py output/quick_formula.npy plots/quick_formula.png
 ```
 
-`quick_formula.png` will then be a plot of specific intensity. Currently, when using .npy files, the axes in this plot only count pixels.
+`plots/quick_formula.png` will then be a plot of specific intensity. Currently, when using .npy files, the axes in this plot only count pixels.
