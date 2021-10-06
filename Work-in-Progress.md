@@ -1,8 +1,7 @@
 The following is a list of planned improvements to the code, in rough order of priority:
 
-- Add nonthermal electrons.
-- Add slow light.
-- Add more options for integration, and test accuracy and performance.
+- Add more options for integration.
+- Test accuracy and performance.
 
 Further improvements that might be considered if there is need include:
 
