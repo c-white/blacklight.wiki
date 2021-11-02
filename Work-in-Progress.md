@@ -1,11 +1,5 @@
-The following is a list of planned improvements to the code, in rough order of priority:
+The primary features of Blacklight are now in place, and it is approaching a stable "release." Further improvements that might be considered if there is need include:
 
-- Add more options for integration.
-- Test accuracy and performance.
-
-Further improvements that might be considered if there is need include:
-
-- Allow for multiple variations on parameters (frequency, unit scale, electron model) to be run together.
 - Add support for other codes' simulation data.
 - Add other formulaic models of plasma.
 - Extend to MPI for easily operating in batches.
