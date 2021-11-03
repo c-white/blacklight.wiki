@@ -62,11 +62,11 @@ Consider a pixel with horizontal and vertical indices <var>i</var>,<var>j</var>&
 ### Plane-parallel camera
 
 For each pixel, define the camera-frame displacements\
-&emsp;<var>&Delta;x</var><sup><var>&alpha;</var>''</sup> = <var>a</var> <var>H</var><sup><var>&alpha;</var>''</sup> + <var>b</var> <var>V</var><sup><var>&alpha;</var>''</sup>,\
-&emsp;<var>&Delta;x</var><sup><var>t</var></sup> = <var>u</var><sup><var>t</var></sup> <var>&Delta;x</var><sup><var>t</var>''</sup> &minus; <var>u</var><sub><var>a</var></sub> <var>&Delta;x</var><sup><var>a</var>''</sup> / <var>u</var><sub><var>t</var></sub>,\
-&emsp;<var>&Delta;x</var><sup><var>a</var></sup> = <var>&Delta;x</var><sup><var>a</var>''</sup> + <var>u</var><sup><var>a</var></sup> <var>&Delta;x</var><sup><var>t</var>''</sup>.\
+&emsp;&Delta;<var>x</var><sup><var>&alpha;</var>''</sup> = <var>a</var> <var>H</var><sup><var>&alpha;</var>''</sup> + <var>b</var> <var>V</var><sup><var>&alpha;</var>''</sup>,\
+&emsp;&Delta;<var>x</var><sup><var>t</var></sup> = <var>u</var><sup><var>t</var></sup> &Delta;<var>x</var><sup><var>t</var>''</sup> &minus; <var>u</var><sub><var>a</var></sub> &Delta;<var>x</var><sup><var>a</var>''</sup> / <var>u</var><sub><var>t</var></sub>,\
+&emsp;&Delta;<var>x</var><sup><var>a</var></sup> = &Delta;<var>x</var><sup><var>a</var>''</sup> + <var>u</var><sup><var>a</var></sup> &Delta;<var>x</var><sup><var>t</var>''</sup>.\
 The pixel's position is then\
-&emsp;<var>x</var><sub>pix</sub><sup><var>&alpha;</var></sup> = <var>x</var><sup><var>&alpha;</var></sup> + <var>&Delta;x</var><sup><var>&alpha;</var></sup>.\
+&emsp;<var>x</var><sub>pix</sub><sup><var>&alpha;</var></sup> = <var>x</var><sup><var>&alpha;</var></sup> + &Delta;<var>x</var><sup><var>&alpha;</var></sup>.\
 Each pixel has the same spatial momentum components\
 &emsp;<var>k</var><sub>pix</sub><sup><var>a</var></sup> = <var>N</var><sup><var>a</var></sup>.
 
