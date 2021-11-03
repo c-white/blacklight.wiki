@@ -11,11 +11,11 @@ The parameters `ray_max_retries`, <var>f</var><sub>abs</sub>&nbsp;=&nbsp;`ray_to
 ### Equations
 
 Blacklight integrates the geodesic equation in the form\
-&emsp;d <var>x</var><sup><var>&mu;</var></sup> / d <var>&lambda;</var> = <var>g</var><sup><var>&mu;&nu;</var></sup> <var>k</var><sub><var>&nu;</var></sub>,\
-&emsp;d <var>k</var><sub><var>t</var></sub> / d <var>&lambda;</var> = 0,\
-&emsp;d <var>k</var><sub><var>i</var></sub> / d <var>&lambda;</var> = &minus;(1/2) (&part;<sub><var>i</var></sub><var>g</var><sup><var>&mu;&nu;</var></sup>) <var>k</var><sub><var>&mu;</var></sub>  <var>k</var><sub><var>&nu;</var></sub>.\
+&emsp;d<var>x</var><sup><var>&mu;</var></sup> / d<var>&lambda;</var> = <var>g</var><sup><var>&mu;&nu;</var></sup> <var>k</var><sub><var>&nu;</var></sub>,\
+&emsp;d<var>k</var><sub><var>t</var></sub> / d<var>&lambda;</var> = 0,\
+&emsp;d<var>k</var><sub><var>i</var></sub> / d<var>&lambda;</var> = &minus;(1/2) (&part;<sub><var>i</var></sub><var>g</var><sup><var>&mu;&nu;</var></sup>) <var>k</var><sub><var>&mu;</var></sub>  <var>k</var><sub><var>&nu;</var></sub>.\
 Additionally, DP integration relies on tracking the proper distance via\
-&emsp;d <var>s</var> / d <var>&lambda;</var> = &minus;(<var>g</var><sub><var>i</var>'<var>j</var>'</sub> <var>k</var><sup><var>i</var>'</sup> <var>k</var><sup><var>j</var>'</sup>)<sup>1/2</sup>,\
+&emsp;d<var>s</var> / d<var>&lambda;</var> = &minus;(<var>g</var><sub><var>i</var>'<var>j</var>'</sub> <var>k</var><sup><var>i</var>'</sup> <var>k</var><sup><var>j</var>'</sup>)<sup>1/2</sup>,\
 where <var>g</var><sub><var>i</var>'<var>j</var>'</sub>&nbsp;=&nbsp;<var>g</var><sub><var>ij</var></sub> are the components spatial metric on surfaces of constant time, and <var>k</var><sup><var>i</var>'</sup>&nbsp;=&nbsp;<var>k</var><sup><var>i</var></sup>&nbsp;&minus;&nbsp;(<var>g</var><sup><var>ti</sup>&nbsp;/&nbsp;<var>g</var><sup><var>tt</sup>)&nbsp;<var>k</var><sup><var>t</var></sup> are the spatial components of <var>k</var> in this normal frame.
 
 The normalization of <var>k</var> (equivalently, the normalization of <var>&lambda;</var>) is set by the [[Exact Camera Definition]]. The choices of actual frequency in Hz and length scale in cm do not affect geodesic integration.
