@@ -84,3 +84,13 @@ Then in the camera frame we have the momentum\
 &emsp;<var>k</var><sub>pix</sub><sup><var>a</var>''</sup> = <var>f</var><sub><var>N</var></sub> <var>N</var><sup><var>a</var></sup> + <var>f</var><sub><var>H</var></sub> <var>H</var><sup><var>a</var></sup> + <var>f</var><sub><var>V</var></sub> <var>V</var><sup><var>a</var></sup>.\
 In the coordinate frame, the pixel momentum is\
 &emsp;<var>k</var><sub>pix</sub><sup><var>a</var></sup> = <var>k</var><sub>pix</sub><sup><var>a</var>''</sup> + <var>u</var><sup><var>a</var></sup> <var>k</var><sub>pix</sub><sup><var>t</var>''</sup>.
+
+### Momentum
+
+Given <var>k</var><sub>pix</sub><sup><var>a</var></sup>, <var>k</var><sub>pix</sub><sup><var>t</var></sup> is found such that <var>g</var><sub><var>&alpha;&beta;</var></sub>&nbsp;<var>k</var><sub>pix</sub><sup><var>&alpha;</var></sup>&nbsp;<var>k</var><sub>pix</sub><sup><var>&beta;</var></sup>&nbsp;=&nbsp;0. Outside the ergosphere, there is a unique positive root, corresponding to photons propagating forward in time. On the ergosphere, there is a unique root, also positive. Inside the ergosphere, there are two positive roots, and the lesser one is chosen.
+
+The values of <var>k</var><sub>pix</sub><sup><var>&alpha;</var></sup> defined here fix the normalization of the affine parameter, which affects how the input `ray_step` is interpreted for the RK4 and RK2 integrators (see [[Geodesic Integration]]), as well as the overall scale of the `image_lambda` output.
+
+Geodesic integration proceeds from the initial value problem of <var>x</var><sub>pix</sub><sup><var>&alpha;</var></sup> and <var>k</var><sup>pix</sup><sub><var>&alpha;</var></sub>&nbsp;=&nbsp;<var>g</var><sub><var>&alpha;&beta;</var></sub>(<var>x</var><sub>pix</sub>)&nbsp;<var>k</var><sub>pix</sub><sup><var>&beta;</var></sup>.
+
+Each ray is understood to have an additional, internal normalization <var>f</var> for each frequency being traced. In the case of `image_normalization = camera`, this is set by &minus;<var>f</var>&nbsp;<var>k</var><sup>pix</sup><sub><var>&alpha;</var></sub>&nbsp;<var>u</var><sup><var>&alpha;</var></sup>&nbsp;=&nbsp;<var>&nu;</var> for each desired frequency <var>&nu;</var>, where the Cartesian components <var>u</var><sup><var>&alpha;</var></sup> are independent of pixel. For `image_normalization = infinity`, &minus;<var>f</var>&nbsp;<var>k</var><sup>pix</sup><sub><var>t</var></sub>&nbsp;=&nbsp;<var>&nu;</var>.
