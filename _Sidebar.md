@@ -23,5 +23,6 @@
 - [[Code Structure]]
     - [[InputReader]]
     - [[AthenaReader]]
-    - [[RayTracer]]
+    - [[GeodesicIntegrator]]
+    - [[RadiationIntegrator]]
     - [[OutputWriter]]
