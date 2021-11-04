@@ -3,7 +3,7 @@ The class `InputReader` (`src/input_reader/`) is responsible for parsing the inp
 `InputReader` will throw an exception if the input file tries to assign to an unrecognized variable. It does not need to find all possible variables in the input file; an exception will be thrown only if some part of the code tries to copy a necessary value from `InputReader` that is not specified in the input file.
 
 The only member function intended to be called externally is
-- `Read()`
+- `Read`
 
 It is called only once.
 
