@@ -8,7 +8,7 @@
 #### User Guide
 
 - [[Background and Introduction]]
-- [[Compiling and Running]]
+- [[Running the Code]]
 - [[Inputs]]
 - [[Outputs]]
 - [[Visualization]]
