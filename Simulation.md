@@ -61,13 +61,17 @@ F_nu = 1.7995649656166812 Jy
 Another convenience script can be used to make a quick plot of the data:
 
 ```
-scripts/plot_image.py output/example_simulation.npy plots/example_simulation.png
+scripts/plot_image.py output/example_simulation.npz plots/example_simulation.png
 ```
 
 `plots/example_simulation.png` will then be a plot of specific intensity. As the plotting script does not have access to the distance, it cannot mark the axes in &mu;as. We can supply this distance, however:
 
 ```
-scripts/plot_image.py output/example_simulation.npy plots/example_simulation.png -d 8.178e3
+scripts/plot_image.py output/example_simulation.npz plots/example_simulation.png -d 8.178e3
 ```
+
+The resulting image is:
+
+![example simulation image](images/example_simulation.png)
 
 The full range of plotting options can be printed with `scripts/plot_image.py -h`.
