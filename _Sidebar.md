@@ -13,7 +13,7 @@
 - [[Running the Code]]
 - [[Inputs]]
 - [[Outputs]]
-- [[Visualization]]
+- [[Analysis and Visualization]]
 - Examples
   - [[Advanced Formula]]
   - [[Polarization]]
