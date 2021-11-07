@@ -56,6 +56,6 @@ scripts/plot_image.py output/example_formula.npz plots/example_formula.png -d 7.
 
 The resulting image is:
 
-![example formula image](images/example_formula.png)
+[<img src="images/example_formula.png" alt="example formula image" width="50%">](images/example_formula.png)
 
 The full range of plotting options can be printed with `scripts/plot_image.py -h`.
