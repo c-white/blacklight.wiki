@@ -3,13 +3,18 @@ Polarized radiation is easily activated in Blacklight. It requires simulation da
 scripts/generate_mock_simulation.py data/mock.athdf
 ```
 
-Next, we will modify `input/example_simulation.athdf` to turn on polarization, while also increasing resolution:
+Next, we will modify `input/example_simulation.input` to turn on polarization, while also increasing resolution:
 ```
 output_file        = output/polarization.npz
 camera_resolution  = 128
 image_polarization = true
 ```
+We will leave `image_rotation_split = false`; users interested in numerical details might want to experiment with this parameter.
 
+Now we run the code:
+```
+bin/blacklight input/example_simulation.input
+```
 The output file contains not only `I_nu`, but also `Q_nu`, `U_nu`, and `V_nu` as separate arrays. Each one can be plotted in turn with the included `scripts/plot_image.py` script. We will also show the axes in gravitational radii rather than the default centimeters.
 
 ```
