@@ -3,7 +3,9 @@
 #### Getting Started
 
 - [[Installation]]
-- [[Quick Start]]
+- Quick Start
+  - [[Formula]]
+  - [[Simulation]]
 
 #### User Guide
 
@@ -12,6 +14,12 @@
 - [[Inputs]]
 - [[Outputs]]
 - [[Visualization]]
+- Examples
+  - [[Polarization]]
+  - [[Auxiliary Images]]
+  - [[Renderings]]
+  - [[True Colors]]
+  - [[Adaptive Ray Tracing]]
 - [[Work in Progress]]
 
 #### Code Details
@@ -21,8 +29,8 @@
 - [[Radiative Transfer Integration]]
 - [[Performance]]
 - [[Code Structure]]
-    - [[InputReader]]
-    - [[AthenaReader]]
-    - [[GeodesicIntegrator]]
-    - [[RadiationIntegrator]]
-    - [[OutputWriter]]
+  - [[InputReader]]
+  - [[AthenaReader]]
+  - [[GeodesicIntegrator]]
+  - [[RadiationIntegrator]]
+  - [[OutputWriter]]
