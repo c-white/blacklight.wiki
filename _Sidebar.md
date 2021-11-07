@@ -15,6 +15,7 @@
 - [[Outputs]]
 - [[Visualization]]
 - Examples
+  - [[Advanced Formula]]
   - [[Polarization]]
   - [[Auxiliary Images]]
   - [[Renderings]]
