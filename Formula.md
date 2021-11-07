@@ -54,4 +54,8 @@ scripts/plot_image.py output/example_formula.npz plots/example_formula.png
 scripts/plot_image.py output/example_formula.npz plots/example_formula.png -d 7.777870294666474e3 --vmax=1.0e-4 -c cubehelix
 ```
 
+The resulting image is:
+
+![example formula image](images/example_formula.png)
+
 The full range of plotting options can be printed with `scripts/plot_image.py -h`.
