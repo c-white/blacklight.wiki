@@ -26,7 +26,7 @@ The code should take roughly 10 seconds on 4 cores. When it finishes, `output/ex
 
 The output is a standard Python NumPy npz file, containing NumPy arrays. The primary data array, `I_nu`, contains intensities in CGS units (erg&nbsp;s<sup>&minus;1</sup>&nbsp;cm<sup>&minus;2</sup>&nbsp;sr<sup>&minus;1</sup>&nbsp;Hz<sup>&minus;1</sup>). It is in (<var>y</var>, <var>x</var>) order: the first coordinate runs from bottom to top, while the second runs from left to right.
 
-A convenience script for getting a total flux is included in `scripts/`. This can be applied to the output from step 2a as follows:
+A convenience script for getting a total flux is included in `scripts/`. This can be applied to the output from step 2 as follows:
 
 ```
 scripts/calculate_flux.py output/example_formula.npz -d 7.777870294666474e3
