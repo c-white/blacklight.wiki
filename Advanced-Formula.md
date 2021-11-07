@@ -97,7 +97,7 @@ for n in {1..5}; do scripts/plot_image.py output/formula_$n.npz plots/formula_$n
 ```
 The should appear as follows:
 - Test 1:
-[<img src="images/formula_1.png" alt="image for formula test 1" width="50%">](images/formula_1.png)
+    [<img src="images/formula_1.png" alt="image for formula test 1" width="50%">](images/formula_1.png)
 - Test 2:
 [<img src="images/formula_2.png" alt="image for formula test 2" width="50%">](images/formula_2.png)
 - Test 3:
