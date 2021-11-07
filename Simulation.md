@@ -72,6 +72,6 @@ scripts/plot_image.py output/example_simulation.npz plots/example_simulation.png
 
 The resulting image is:
 
-![example simulation image](images/example_simulation.png)
+[<img src="images/example_simulation.png" alt="example simulation image" width="50%">](images/example_simulation.png)
 
 The full range of plotting options can be printed with `scripts/plot_image.py -h`.
