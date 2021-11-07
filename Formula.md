@@ -40,7 +40,7 @@ F_nu = 1.659822253110089 Jy
 
 The code comparison paper has results ranging from 1.6465&nbsp;Jy to 1.6694&nbsp;Jy.
 
-### 4. Plotting the image
+### 4. Plotting
 
 Another convenience script can be used to make a quick plot of the data:
 
