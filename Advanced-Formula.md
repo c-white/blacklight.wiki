@@ -95,3 +95,14 @@ The images corresponding to Figure 2 of the paper (albeit with different colorba
 ```
 for n in {1..5}; do scripts/plot_image.py output/formula_$n.npz plots/formula_$n.png -d 7.777870294666474e3 -c cubehelix; done
 ```
+The should appear as follows:
+- Test 1:
+[<img src="images/formula_1.png" alt="image for formula test 1" width="50%">](images/formula_1.png)
+- Test 2:
+[<img src="images/formula_2.png" alt="image for formula test 2" width="50%">](images/formula_2.png)
+- Test 3:
+[<img src="images/formula_3.png" alt="image for formula test 3" width="50%">](images/formula_3.png)
+- Test 4:
+[<img src="images/formula_4.png" alt="image for formula test 4" width="50%">](images/formula_4.png)
+- Test 5:
+[<img src="images/formula_5.png" alt="image for formula test 5" width="50%">](images/formula_5.png)
