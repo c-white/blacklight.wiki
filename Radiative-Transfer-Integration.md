@@ -69,7 +69,9 @@ Refinement is triggered as follows. For each of 5 tests, if `adaptive_<test>_fra
 
 The &Delta;'s are appropriate discretizations of difference operators on the grid along the horizontal and vertical directions. They are appropriately modified near the block perimeter. In particular, block evaluation never uses data from adjacent other blocks. Any time <var>R</var> is not finite (as might would happen, e.g., with `fallback_nan = true`), the ray is not counted one way or the other for calculating `adaptive_<test>_frac`.
 
-The grid structure in Blacklight is similar to that of Athena++. If there are <var>N</var> pixels in a dimension, this corresponds to <var>N</var>&nbsp;+&nbsp;1 equidistant ``faces``, each characterized by a position and a momentum. Pixel centers (i.e., initial positions and momenta for the geodesics) are taken to be the means of their adjoining faces. As a result, the pixel centers of refined regions do not coincide with those of other refinement levels.
+The grid structure in Blacklight is similar to that of Athena++. If there are <var>N</var> pixels in a dimension, this corresponds to <var>N</var>&nbsp;+&nbsp;1 equidistant ``faces``, each characterized by a position and a momentum. Pixel centers (i.e., initial positions and momenta for the geodesics) are taken to be the means of their adjoining faces. As a result, the pixel centers of refined regions do not coincide with those of other refinement levels. This is illustrated in the following diagram, where a root grid (black) of 8<sup>2</sup> pixels is divided into blocks of 4<sup>2</sup>, one of which is refined (blue) into 4 blocks of 4<sup>2</sup> each. The geodesic initial conditions are calculated at the dots.
+
+[<img src="images/adaptive_grid.png" alt="layout of adaptive grid" width="50%">](images/adaptive_grid.png)
 
 Unlike with Athena++, results from all lower refinement levels are calculated and output. The scripts `calculate_flux.py`, `plot_image.py`, and `plot_true_color.py` all only use the highest refinement level available at each location in the image plane.
 
