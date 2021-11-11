@@ -10,7 +10,7 @@ make -j
 
 ### 2. Generating mock data
 
-Blacklight is designed to easily interface with [Athena++](https://github.com/PrincetonUniversity/athena-public-version) GRMHD outputs. Due to their size, no sample outputs from real simulations are included with Blacklight. However, a utility is provided for generating a file in the same format with a simple physical description:
+Blacklight is designed to easily interface with [Athena++](https://github.com/PrincetonUniversity/athena) GRMHD outputs. Due to their size, no sample outputs from real simulations are included with Blacklight. However, a utility is provided for generating a file in the same format with a simple physical description:
 
 ```
 scripts/generate_mock_simulation.py data/mock.athdf
