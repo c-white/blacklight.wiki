@@ -6,7 +6,7 @@ Input files are simple text files with `<variable> = <value>` syntax, one entry 
 
 Specifying a variable the code does not recognize results in an error. Variables not used by the code can be omitted; an error will occur if and only if a necessary variable is unspecified. For example, none of the `formula_*` variables are used if `model_type` is set to `simulation`, so they can be either included or omitted, and they have no effect on the computation.
 
-Values might be arbitrary strings, strings drawn from a subset (e.g. `output_format` &isin; {`npz`, `npy`, `raw`}), integers, floating point numbers, or booleans (written exactly as `true` or `false`). All possible inputs are illustrated in the included `inputs/example.input` file. Details about specific inputs are given in the sections below:
+Values might be arbitrary strings, strings drawn from a subset (e.g. `output_format` &isin; {`npz`, `npy`, `raw`}), integers, floating-point numbers, or booleans (written exactly as `true` or `false`). All possible inputs are illustrated in the included `inputs/example.input` file. Details about specific inputs are given in the sections below:
 - [General](#general-parameters)
 - [Output](#output-parameters)
 - [Checkpoint](#checkpoint-parameters)
