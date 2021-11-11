@@ -21,7 +21,7 @@ main(...)
 
 [`InputReader`][InputReader] processes the input file given as the only argument to the executable.
 
-[`AthenaReader`][AthenaReader], only really used when dealing with simulation data (`model_type = simulation` in the input file), reads the necessary Athena++ data from its [HDF5 (.athdf) format](https://github.com/PrincetonUniversity/athena-public-version/wiki/HDF5-Format).
+[`AthenaReader`][AthenaReader], only really used when dealing with simulation data (`model_type = simulation` in the input file), reads the necessary Athena++ data from its [HDF5 (.athdf) format](https://github.com/PrincetonUniversity/athena/wiki/HDF5-Format).
 
 [`GeodesicIntegrator`][GeodesicIntegrator] defines the camera and calculates the paths rays will take to the camera.
 
