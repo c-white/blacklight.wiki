@@ -73,7 +73,7 @@ The grid structure in Blacklight is similar to that of Athena++. If there are <v
 
 [<img src="images/adaptive_grid.png" alt="layout of adaptive grid" width="50%">](images/adaptive_grid.png)
 
-Unlike with Athena++, results from all lower refinement levels are calculated and output. The scripts `calculate_flux.py`, `plot_image.py`, and `plot_true_color.py` all only use the highest refinement level available at each location in the image plane.
+Unlike with Athena++, results from all lower refinement levels are calculated and output. The scripts `calculate_flux.py`, `plot_image.py`, `plot_render.py`, and `plot_true_color.py` all only use the highest refinement level available at each location in the image plane.
 
 ### Domain cuts
 
