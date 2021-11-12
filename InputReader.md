@@ -13,7 +13,6 @@ Internal functions are all meant to assist in parsing the input file and interpr
   - `ReadBool`
   - `ReadTriple`
   - `ReadPole`
-  - `ReadRender`
 - Dedicated readers for Blacklight enums (`enum_readers.cpp`):
   - `ReadModelType`
   - `ReadOutputFormat`
@@ -24,5 +23,7 @@ Internal functions are all meant to assist in parsing the input file and interpr
   - `ReadFrequencySpacing`
   - `ReadFrequencyNormalization`
   - `ReadPlasmaModel`
+- Special handling of rendering controls (`render_reader.cpp`):
+  - `ReadRender`
 
 Inputs are read in serial by a single thread.
