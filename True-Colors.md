@@ -13,7 +13,7 @@ output_file = output/true_color.npz
 Now run Blacklight and plot the results:
 ```
 bin/blacklight input/example_true_color.input
-scripts/plot_true_color.py output/true_color.npz plots/true_color_550.png -f 2.3e11 -a rg
+scripts/plot_true_color.py output/true_color.npz plots/true_color_550.png 2.3e11 -a rg
 ```
 
 [<img src="images/true_color_550.png" alt="true-color image centered at 550 nm" width="50%">](images/true_color_550.png)
@@ -34,13 +34,13 @@ This will provide sufficient range for our purposes, with sampling almost as den
 Now we can run the code and plot the results with different shifts:
 ```
 bin/blacklight input/example_true_color.input
-scripts/plot_true_color.py output/true_color_wide.npz plots/true_color_400.png -f 2.3e11 --central_wavelength 400.0 -a rg
+scripts/plot_true_color.py output/true_color_wide.npz plots/true_color_400.png 2.3e11 --central_wavelength 400.0 -a rg
 ```
 
 [<img src="images/true_color_400.png" alt="true-color image centered at 400 nm" width="50%">](images/true_color_400.png)
 
 ```
-scripts/plot_true_color.py output/true_color_wide.npz plots/true_color_700.png -f 2.3e11 --central_wavelength 700.0 -a rg
+scripts/plot_true_color.py output/true_color_wide.npz plots/true_color_700.png 2.3e11 --central_wavelength 700.0 -a rg
 ```
 
 [<img src="images/true_color_700.png" alt="true-color image centered at 700 nm" width="50%">](images/true_color_700.png)
@@ -56,7 +56,7 @@ image_frequency_end   = 3.3e11
 This time we have a nearly edge-on viewing angle:
 ```
 bin/blacklight input/example_true_color.input
-scripts/plot_true_color.py output/true_color_edge.npz plots/true_color_edge.png -f 2.3e11 -a rg
+scripts/plot_true_color.py output/true_color_edge.npz plots/true_color_edge.png 2.3e11 -a rg
 ```
 
 [<img src="images/true_color_edge.png" alt="edge-on true-color image" width="50%">](images/true_color_edge.png)
