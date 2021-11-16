@@ -2,7 +2,7 @@
 
 Adaptive ray tracing in Blacklight is fully compatible with all other features (e.g. polarization, auxiliary images, false-color renderings, multiple frequencies, and slow light). The code divides the image into blocks, and each block is flagged for refinement based on certain criteria. Refined blocks are divided into 4 new blocks and the corresponding part of the image is retraced at double the linear resolution. The process repeats until no more blocks are flagged for refinement (possibly because all blocks that would meet the criteria are already at `adaptive_max_level`).
 
-Currently, criteria apply only to the intensity data <var>I</var><sub><var>&nu;</var></sub>. See [Modifying refinement criteria](#modifying-refinement-criteria) below for how the code can be changed to do more.
+Currently, criteria apply only to the intensity data <var>I</var><sub><var>&nu;</var></sub>, or else are based only on location in the image plane. See [Modifying refinement criteria](#modifying-refinement-criteria) below for how the code can be changed to do more.
 
 The work done tracing geodesics and sampling simulations at refinement levels beyond the root level is not carried over to other images when `simulation_multiple = true`, nor is it stored in checkpoints.
 
@@ -75,7 +75,7 @@ scripts/plot_image.py output/adaptive_3a.npz plots/adaptive_3a_level.png -d 8.17
 
 [<img src="images/adaptive_3a_level.png" alt="preliminary refinement level with maximum level 3" width="50%">](images/adaptive_3a_level.png)
 
-### Adjust refinement parameters
+### Adjusting refinement parameters
 
 In ray tracing as in grid-based fluid dynamics, there is a certain art to achieving good results with adaptive refinement. Our initial Laplacian criterion was not bad, but we will need something more to highlight the photon ring. Rather than tuning the Laplacian parameters, we will add another criterion in the form of the pixel-by-pixel gradient of intensity. As much of the photon ring features a jump in intensity of at least 5&nbsp;&times;&nbsp;10<sup>&minus;5</sup> (CGS) across a single pixel, we make the following modifications:
 ```
@@ -115,6 +115,48 @@ scripts/plot_image.py output/adaptive_3b.npz plots/adaptive_3b_tau.png -d 8.178e
 [<img src="images/adaptive_3b_tau.png" alt="optical depth with maximum level 3" width="50%">](images/adaptive_3b_tau.png)
 
 The images shown in this section have effective resolutions ranging from 32<sup>2</sup> to 256<sup>2</sup> in different locations. They use 12,352 rays, less than 20% of 256<sup>2</sup>.
+
+### Merging outputs
+
+Suppose we decide that the results in `output/adaptive_3b.npz` are good, but it would be nice to have slightly higher resolution on the left side of the image. It is possible to perform a separate run that only refines this region and to then create an output that contains the union of the blocks in both cases.
+
+Here we will turn off adaptive refinement proper, and instead use image-plane location to trigger (static) refinement. Make the following changes to `input/example_adaptive.input`:
+```
+output_file             = output/adaptive_2.npz
+adaptive_max_level      = 2
+adaptive_abs_grad_cut   = 0.0
+adaptive_abs_grad_frac  = -1.0
+adaptive_rel_lapl_cut   = 0.0
+adaptive_rel_lapl_frac  = -1.0
+adaptive_num_regions    = 1
+adaptive_region_1_level = 2
+adaptive_region_1_x_min = -12.0
+adaptive_region_1_x_max = -6.0
+adaptive_region_1_y_min = -6.0
+adaptive_region_1_y_max = 6.0
+```
+
+Now after running the code we will join the datasets with the provided script:
+```
+bin/blacklight input/example_adaptive.input
+scripts/join_outputs.py -i output/adaptive_{2,3b}.npz -o output/adaptive_joined.npz
+```
+
+We can see the refinement level is higher on the left side of the image, without retracing the region near the photon ring at high resolution:
+```
+scripts/plot_image.py output/adaptive_joined.npz plots/adaptive_joined_level.png -r
+```
+
+[<img src="images/adaptive_joined_level.png" alt="refinement level of joined data" width="50%">](images/adaptive_joined_level.png)
+
+At minimal computational cost, we have smoothed the image in that region:
+```
+scripts/plot_image.py output/adaptive_joined.npz plots/adaptive_joined_i.png
+```
+
+[<img src="images/adaptive_joined_i.png" alt="intensity of joined data" width="50%">](images/adaptive_joined_i.png)
+
+This technique is also useful for assembling very high resolution images in cases where the memory required to produce such in image all at once is prohibitive.
 
 ### Other analysis scripts
 
