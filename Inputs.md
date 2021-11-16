@@ -264,27 +264,35 @@ Notes:
 
 These variables control adaptive ray tracing, where Blacklight will automatically sample regions of the image with more rays according to certain criteria. More details can be found in [Radiative Transfer Integration](https://github.com/c-white/blacklight/wiki/Radiative-Transfer-Integration#adaptive-ray-tracing).
 
-| Variable                 | Valid values            | Required when                                                                      | Notes |
-| ------------------------ | ----------------------- | ---------------------------------------------------------------------------------- |:-----:|
-| `adaptive_max_level`     | integer                 | always                                                                             | 1     |
-| `adaptive_block_size`    | positive integer        | `adaptive_max_level`&nbsp;&gt;&nbsp;0                                              | 2     |
-| `adaptive_frequency_num` | positive integer        | `adaptive_max_level`&nbsp;&gt;&nbsp;0 and `image_num_frequencies`&nbsp;&gt;&nbsp;1 | 3     |
-| `adaptive_val_cut`       | floating point          | `adaptive_val_frac`&nbsp;&ge;&nbsp;0                                               | 4     |
-| `adaptive_val_frac`      | floating point          | `adaptive_max_level`&nbsp;&gt;&nbsp;0                                              | 4     |
-| `adaptive_abs_grad_cut`  | floating point          | `adaptive_abs_grad_frac`&nbsp;&ge;&nbsp;0                                          | 4     |
-| `adaptive_abs_grad_frac` | floating point          | `adaptive_max_level`&nbsp;&gt;&nbsp;0                                              | 4     |
-| `adaptive_rel_grad_cut`  | floating point          | `adaptive_rel_grad_frac`&nbsp;&ge;&nbsp;0                                          | 4     |
-| `adaptive_rel_grad_frac` | floating point          | `adaptive_max_level`&nbsp;&gt;&nbsp;0                                              | 4     |
-| `adaptive_abs_lapl_cut`  | floating point          | `adaptive_abs_lapl_frac`&nbsp;&ge;&nbsp;0                                          | 4     |
-| `adaptive_abs_lapl_frac` | floating point          | `adaptive_max_level`&nbsp;&gt;&nbsp;0                                              | 4     |
-| `adaptive_rel_lapl_cut`  | floating point          | `adaptive_rel_lapl_frac`&nbsp;&ge;&nbsp;0                                          | 4     |
-| `adaptive_rel_lapl_frac` | floating point          | `adaptive_max_level`&nbsp;&gt;&nbsp;0                                              | 4     |
+| Variable                    | Valid values            | Required when                                                                      | Notes |
+| --------------------------- | ----------------------- | ---------------------------------------------------------------------------------- |:-----:|
+| `adaptive_max_level`        | integer                 | always                                                                             | 1     |
+| `adaptive_block_size`       | positive integer        | `adaptive_max_level`&nbsp;&gt;&nbsp;0                                              | 2     |
+| `adaptive_frequency_num`    | positive integer        | `adaptive_max_level`&nbsp;&gt;&nbsp;0 and `image_num_frequencies`&nbsp;&gt;&nbsp;1 | 3     |
+| `adaptive_val_cut`          | floating point          | `adaptive_val_frac`&nbsp;&ge;&nbsp;0                                               | 4     |
+| `adaptive_val_frac`         | floating point          | `adaptive_max_level`&nbsp;&gt;&nbsp;0                                              | 4     |
+| `adaptive_abs_grad_cut`     | floating point          | `adaptive_abs_grad_frac`&nbsp;&ge;&nbsp;0                                          | 4     |
+| `adaptive_abs_grad_frac`    | floating point          | `adaptive_max_level`&nbsp;&gt;&nbsp;0                                              | 4     |
+| `adaptive_rel_grad_cut`     | floating point          | `adaptive_rel_grad_frac`&nbsp;&ge;&nbsp;0                                          | 4     |
+| `adaptive_rel_grad_frac`    | floating point          | `adaptive_max_level`&nbsp;&gt;&nbsp;0                                              | 4     |
+| `adaptive_abs_lapl_cut`     | floating point          | `adaptive_abs_lapl_frac`&nbsp;&ge;&nbsp;0                                          | 4     |
+| `adaptive_abs_lapl_frac`    | floating point          | `adaptive_max_level`&nbsp;&gt;&nbsp;0                                              | 4     |
+| `adaptive_rel_lapl_cut`     | floating point          | `adaptive_rel_lapl_frac`&nbsp;&ge;&nbsp;0                                          | 4     |
+| `adaptive_rel_lapl_frac`    | floating point          | `adaptive_max_level`&nbsp;&gt;&nbsp;0                                              | 4     |
+| `adaptive_num_regions`      | integer                 | `adaptive_max_level`&nbsp;&gt;&nbsp;0                                              | 5     |
+| `adaptive_region_<n>_level` | integer                 | `adaptive_num_regions`&nbsp;&ge;&nbsp;<var>n</var>                                 | 6     |
+| `adaptive_region_<n>_x_min` | floating point          | `adaptive_num_regions`&nbsp;&ge;&nbsp;<var>n</var>                                 | 6     |
+| `adaptive_region_<n>_x_max` | floating point          | `adaptive_num_regions`&nbsp;&ge;&nbsp;<var>n</var>                                 | 6     |
+| `adaptive_region_<n>_y_min` | floating point          | `adaptive_num_regions`&nbsp;&ge;&nbsp;<var>n</var>                                 | 6     |
+| `adaptive_region_<n>_y_max` | floating point          | `adaptive_num_regions`&nbsp;&ge;&nbsp;<var>n</var>                                 | 6     |
 
 Notes:
 1. If `adaptive_max_level` is positive, this adaptive ray tracing will be enabled with at most this many levels beyond root.
 2. Root level is divided into blocks of `adaptive_block_size`<sup>2</sup> pixels (so `adaptive_block_size` must divide `camera_resolution`). Each block is evaluated for refinement independently, with refined blocks spawning 4 new blocks, each at double the linear resolution.
 3. Adaptive ray tracing can be done when multiple frequencies are being evaluated simultaneously. However, all frequencies will be traced on the same grid of pixels, and only frequency number `adaptive_frequency_num` (indexed starting at 1) will be used to evaluate refinement.
 4. Blocks with intensities, absolute or relative intensity gradients, or absolute or relative intensity Laplacians exceeding `adaptive_*_cut` in more than a fraction `adaptive_*_frac` of rays will be flagged for refinement, assuming the refinement level cap has not been reached. Each of the 5 tests is only implemented if the corresponding `adaptive_*_frac` value is nonnegative.
+5. Sets the number of regions where refinement is forced. Each of `adaptive_region_<n>_{level,{x,y}_{min,max}}`, for <var>n</var> from 1 to `adaptive_num_regions` inclusive, must follow if `adaptive_num_regions` is positive.
+6. For each <var>n</var>, any block (at root or higher level) not at the refinement cap will be refined if its level is less than `adaptive_region_<n>_level` and its center (in gravitational radii) is strictly within the limits provided. Note this test is only applied to existing blocks; it is possible for a potential block to satisfy these criteria but to have never been created because its parent's center fell outside the region.
 
 ### Plasma parameters
 
