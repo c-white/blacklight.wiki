@@ -10,6 +10,7 @@ The scripts are detailed in the sections below:
 - [`plot_image.py`](#plotting-images), for plotting most 2D image quantities found in Blacklight outputs
 - [`plot_render.py`](#plotting-renderings), for plotting false-color renderings computed by Blacklight
 - [`plot_true_color.py`](#plotting-true-color-images), for making "true-color" images from multi-frequency Blacklight outputs
+- [`join_outputs.py`](#joining-outputs), for selecting and merging datasets in Blacklight npz outputs
 
 ### Generating mock simulation data
 
@@ -149,3 +150,22 @@ Optional inputs are
 | `--axes` (or `-a`)      | `pixel`, `rg`, `cm`, or `muas` | overrides default axes labels (default is last entry in list available from file metadata and other inputs) |
 | `--max_level` (or `-l`) | integer                        | maximum refinement level to use for plotting                                                                |
 | `--notex`               | flag                           | disables linking Matplotlib with TeX (useful on systems where this has not been configured)                 |
+
+### Joining outputs
+
+The script `join_outputs.py` will take one or more Blacklight npz files as input, extract the desired datasets, and create a new file with this data. In particular, the new file will contain the union of all adaptive data, with no duplication. This can be used to quickly add a small amount of new refinement to an expensive calculation, as done in the [[Adaptive Ray Tracing]] tutorial. It can also be used to circumvent memory limits when trying to produce very high resolution images: one can produce coarse image data with successive small regions that are refined by large amounts, never having too many rays in one instance of Blacklight, which can then be merged together. Finally, this script can also be used to extract a subset of the data in a file. It should only ever be used on multiple inputs if those files contain exactly the same data except for possibly the refinement structure.
+
+The always-required inputs are
+
+| Variable             | Type                | Description                                             |
+| -------------------- | ------------------- | ------------------------------------------------------- |
+| `--inputs` (or `-i`) | one or more strings | names of Blacklight npz outputs to read and join        |
+| `--output` (or `-o`) | strings             | name of new Blacklight npz output to write              |
+
+Optional input is
+
+| Variable            | Type                | Description                                                                      |
+| ------------------- | ------------------- | -------------------------------------------------------------------------------- |
+| `--names` (or `-n`) | one or more strings | names of datasets to extract (all datasets present will be extracted if omitted) |
+
+The valid names are all [npz output fields](https://github.com/c-white/blacklight/wiki/Outputs#numpy-npz-outputs) except `mass_msun`, `width`, `frequency`, and `adaptive_*`, so long as they are in all files named by `--inputs`.
