@@ -25,5 +25,7 @@ Internal functions are all meant to assist in parsing the input file and interpr
   - `ReadPlasmaModel`
 - Special handling of rendering controls (`render_reader.cpp`):
   - `ReadRender`
+- Special handling of adaptive controls (`adaptive_reader.cpp`):
+  - `ReadAdaptive`
 
 Inputs are read in serial by a single thread.
