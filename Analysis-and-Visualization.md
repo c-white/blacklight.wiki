@@ -149,6 +149,7 @@ Optional inputs are
 | `--central_wavelength`  | floating point                 | wavelength in nm to which `central_frequency` is to be shifted (default is 550.0)                           |
 | `--axes` (or `-a`)      | `pixel`, `rg`, `cm`, or `muas` | overrides default axes labels (default is last entry in list available from file metadata and other inputs) |
 | `--max_level` (or `-l`) | integer                        | maximum refinement level to use for plotting                                                                |
+| `--y_max` (or `-y`)     | floating point                 | overrides XYZ normalization (essentially the inverse of exposure)                                           |
 | `--notex`               | flag                           | disables linking Matplotlib with TeX (useful on systems where this has not been configured)                 |
 
 ### Joining outputs
