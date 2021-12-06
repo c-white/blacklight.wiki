@@ -72,7 +72,7 @@ RK2 is selected with `ray_integrator = rk2`. The Butcher tableau is given by
 ```
 0 |
 1 |  1
-   ----------------
+   --------
     1/2 1/2
 ```
 This is also known as Heun's method.
