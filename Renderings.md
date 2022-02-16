@@ -14,7 +14,7 @@ Next, examine `input/example_render.input`, in particular the section "Rendering
 
 For those interested in color theory, these three colors have the same lightness <var>J</var> and chroma <var>C</var>, with hue angles <var>h</var> separated by 120&deg; in the CIECAM02-UCS colorspace. Furthermore, the third color lies outside the RGB gamut, but this poses no problem for Blacklight, which works in XYZ space (as should be done when mixing light anyway). The output file specifies colors with XYZ as well. Clipping may occur in the plotting script for any final colors outside the representable gamut.
 
-Note that, compared to `input/exampe_simulation.input`, a number of defaults have changed here, including:
+Note that, compared to `input/example_simulation.input`, a number of defaults have changed here, including:
 - `camera_width` is larger, allowing for a zoomed-out view;
 - `ray_flat = true`, which is useful for initial intuition about the rendered data;
 - `ray_step` is smaller, to avoid a form of sample aliasing;
