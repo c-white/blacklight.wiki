@@ -32,7 +32,7 @@ These miscellaneous variables control the code at a high level.
 | `num_threads` | positive integer        | always        | 2     |
 
 Notes:
-1. A value of `simulation` will load Athena++ data from file. A value of `formula` will instead ray trace through a parameterized physical scenario.
+1. A value of `simulation` will load Athena++ or iharm3D data from file. A value of `formula` will instead ray trace through a parameterized physical scenario.
 2. The parallel parts of the computation will be run on this many threads, regardless of environment variables like `OMP_NUM_THREADS`. Note this is shared-memory parallelism; Blacklight does not currently support parallelizing across nodes with MPI.
 
 ### Output parameters
@@ -70,33 +70,36 @@ Notes:
 
 ### Simulation parameters
 
-These variables specify what Athena++ data file to read, and they also tell Blacklight critical information about the data being read that is not contained within the file itself.
+These variables specify what data file to read, and they also tell Blacklight critical information about the data being read that is not contained within the file itself.
 
-| Variable                  | Valid values                          | Required when                | Notes |
-| ------------------------- | ------------------------------------- | ---------------------------- |:-----:|
-| `simulation_file`         | string                                | `model_type = simulation`    | 1, 2  |
-| `simulation_multiple`     | boolean                               | `model_type = simulation`    | 3     |
-| `simulation_start`        | nonnegative integer                   | `simulation_multiple = true` | 3     |
-| `simulation_end`          | nonnegative integer                   | `simulation_multiple = true` | 3     |
-| `simulation_coord`        | `sph_ks`, `cart_ks`                   | `model_type = simulation`    | 4     |
-| `simulation_m_msun`       | positive floating point               | `model_type = simulation`    | 5     |
-| `simulation_a`            | floating point in (&minus;1,&nbsp;+1) | `model_type = simulation`    | 6     |
-| `simulation_rho_cgs`      | positive floating point               | `model_type = simulation`    | 7     |
-| `simulation_kappa_name`   | string                                | `plasma_model = code_kappa`  | 8     |
-| `simulation_interp`       | boolean                               | `model_type = simulation`    | 9     |
-| `simulation_block_interp` | boolean                               | `simulation_interp = true`   | 10    |
+| Variable                  | Valid values                          | Required when                                                      | Notes   |
+| ------------------------- | ------------------------------------- | ------------------------------------------------------------------ |:-------:|
+| `simulation_format`       | `athena`, `harm`                      | `model_type = simulation`                                          | 1.      |
+| `simulation_file`         | string                                | `model_type = simulation`                                          | 2, 3, 4 |
+| `simulation_multiple`     | boolean                               | `model_type = simulation`                                          | 5       |
+| `simulation_start`        | nonnegative integer                   | `simulation_multiple = true`                                       | 5       |
+| `simulation_end`          | nonnegative integer                   | `simulation_multiple = true`                                       | 5       |
+| `simulation_coord`        | `sks`, `cks`, `mks`                   | `model_type = simulation`                                          | 6       |
+| `simulation_a`            | floating point in (&minus;1,&nbsp;+1) | `model_type = simulation`                                          | 7       |
+| `simulation_m_msun`       | positive floating point               | `model_type = simulation`                                          | 8       |
+| `simulation_rho_cgs`      | positive floating point               | `model_type = simulation`                                          | 9       |
+| `simulation_kappa_name`   | string                                | `plasma_model = code_kappa`                                        | 10      |
+| `simulation_interp`       | boolean                               | `model_type = simulation`                                          | 11      |
+| `simulation_block_interp` | boolean                               | `simulation_format = athena` <br /> and `simulation_interp = true` | 12      |
 
 Notes:
-1. Name of file(s) to read containing Athena++ data in .athdf format. For `simulation_multiple = true`, this string should contain a substring `{d}` or `{<n>d}`, where <var>n</var> is a positive integer. Each simulation file's name will be obtained by replacing the substring with integers from `simulation_start` to `simulation_end` inclusive, zero padding in the latter format to have a total length of <var>n</var>.
-2. Each file must contain the hydrodynamical primitives (<var>&rho;</var>, "rho"; <var>p</var><sub>gas</sub>, "press"; <var>u</var><sup><var>i'</var></sup>, "vel1", "vel2", "vel3"; and <var>&kappa;</var>, as specified in `simulation_kappa_name`, if appropriate) and cell-centered magnetic fields (<var>B</var><sup><var>i</var></sup>, "Bcc1", "Bcc2", "Bcc3"). This is obtained by setting `output<n>/file_type = hdf5` and `output<n>/variable = prim` when running Athena++ with GRMHD (configured with `-g -b`). Static and adaptive mesh refinement of Athena++ data is supported.
-3. If `simulation_multiple = true`, then files numbered `simulation_start` to `simulation_end` inclusive are used.
-4. Coordinates used for the simulation, either spherical Kerr&ndash;Schild or Cartesian Kerr&ndash;Schild. Other coordinate systems are currently not supported.
-5. Black hole mass in solar masses.
-6. Dimensionless spin <var>a</var> of the black hole.
-7. Unit code density in g&nbsp;cm<sup>-3</sup>; that is, the physical density of the fluid where Athena++ says the density is 1.0. This parameter sets the scale of the scale-free simulation, and in general will need to be adjusted to match a given flux once all other parameters are set.
-8. Name of variable in data file containing electron entropy <var>&kappa;</var>, where <var>s</var>&nbsp;=&nbsp;<var>k</var><sub>B</sub>&nbsp;log&nbsp;<var>&kappa;</var>. For  example, the passive scalar primitives in Athena++ are named `r0`, `r1`, etc.
-9. If `simulation_interp = true`, then the grid will be sampled onto rays via trilinear interpolation from the six adjacent cell centers. This can help smooth artifacts (usually more visually apparent than numerically impactful) imprinted by tracing through a coarse grid near the camera.
-10. Athena++ data is saved in its native domain decomposition. With `simulation_block_interp = false`, sampling a point that lands inside a block of cells but outside the range of cell centers in one or more dimensions will result in extrapolation rather than interpolation in those dimensions. With `simulation_block_interp = true`, data from adjacent blocks (which may be at different refinement levels) is used to interpolate the point. **Warning:** Setting this value to true can lead to extremely expensive interpolation that dominates all other computation.
+1. Indicates file matches the [Athena++ .athdf format](https://github.com/PrincetonUniversity/athena/wiki/HDF5-Format) or the [iharm3D format](https://github.com/AFD-Illinois/docs/wiki/GRMHD-Output-Format).
+2. Name of file(s) to read containing Athena++ data (.athdf format) or iharm3D data. For `simulation_multiple = true`, this string should contain a substring `{d}` or `{<n>d}`, where <var>n</var> is a positive integer. Each simulation file's name will be obtained by replacing the substring with integers from `simulation_start` to `simulation_end` inclusive, zero padding in the latter format to have a total length of <var>n</var>.
+3. Each Athena++ file must contain the hydrodynamical primitives (<var>&rho;</var>, "rho"; <var>p</var><sub>gas</sub>, "press"; <var>u</var><sup><var>i'</var></sup>, "vel1", "vel2", "vel3"; and <var>&kappa;</var>, as specified in `simulation_kappa_name`, if appropriate) and cell-centered magnetic fields (<var>B</var><sup><var>i</var></sup>, "Bcc1", "Bcc2", "Bcc3"). This is obtained by setting `output<n>/file_type = hdf5` and `output<n>/variable = prim` when running Athena++ with GRMHD (configured with `-g -b`). Static and adaptive mesh refinement of Athena++ data is supported.
+4. Each iharm3D file must contain the cell-centered variables <var>&rho;</var> ("RHO"); <var>u</var><sub>gas</sub> ("UU"); <var>u</var><sup><var>i'</var></sup> ("U1", "U2", "U3"); <var>B</var><sup><var>i</var></sup> ("B1", "B2", "B3"); and <var>&kappa;</var>, as specified in `simulation_kappa_name`, if appropriate.
+5. If `simulation_multiple = true`, then files numbered `simulation_start` to `simulation_end` inclusive are used.
+6. Coordinates used for the simulation, either spherical Kerr&ndash;Schild or Cartesian Kerr&ndash;Schild (for Athena++), or else modified (spherical) Kerr&ndash;Schild (for iharm3D). Other coordinate systems are currently not supported.
+7. Dimensionless spin <var>a</var> of the black hole.
+8. Black hole mass in solar masses.
+9. Unit code density in g&nbsp;cm<sup>-3</sup>; that is, the physical density of the fluid where Athena++ says the density is 1.0. This parameter sets the scale of the scale-free simulation, and in general will need to be adjusted to match a given flux once all other parameters are set.
+10. Name of variable in data file containing electron entropy <var>&kappa;</var>, where <var>s</var>&nbsp;=&nbsp;<var>k</var><sub>B</sub>&nbsp;log&nbsp;<var>&kappa;</var>. For  example, the passive scalar primitives in Athena++ are named `r0`, `r1`, etc.
+11. If `simulation_interp = true`, then the grid will be sampled onto rays via trilinear interpolation from the six adjacent cell centers. This can help smooth artifacts (usually more visually apparent than numerically impactful) imprinted by tracing through a coarse grid near the camera.
+12. Athena++ data is saved in its native domain decomposition. With `simulation_block_interp = false`, sampling a point that lands inside a block of cells but outside the range of cell centers in one or more dimensions will result in extrapolation rather than interpolation in those dimensions. With `simulation_block_interp = true`, data from adjacent blocks (which may be at different refinement levels) is used to interpolate the point. **Warning:** Setting this value to true can lead to extremely expensive interpolation that dominates all other computation.
 
 ### Formula parameters
 
@@ -185,25 +188,25 @@ Notes:
 
 These variables determine what images (real light or auxiliary quantities) are produced.
 
-| Variable                  | Valid values                  | Required when                                      | Notes |
-| ------------------------- | ----------------------------- | -------------------------------------------------- |:-----:|
-| `image_light`             | boolean                       | always                                             | 1     |
-| `image_num_frequencies`   | positive integer              | always                                             | 2     |
-| `image_frequency`         | positive floating point       | `image_num_frequencies = 1`                        | 2     |
-| `image_frequency_start`   | positive floating point       | `image_num_frequencies`&nbsp;&gt;&nbsp;1           | 2     |
-| `image_frequency_end`     | positive floating point       | `image_num_frequencies`&nbsp;&gt;&nbsp;1           | 2     |
-| `image_frequency_spacing` | `lin_freq`, `lin_wave`, `log` | `image_num_frequencies`&nbsp;&gt;&nbsp;1           | 2     |
-| `image_normalization`     | `camera`, `infinity`          | always                                             | 3     |
-| `image_polarization`      | boolean                       | `model_type = simulation` and `image_light = true` | 4     |
-| `image_rotation_split`    | boolean                       | `image_polarization = true`                        | 5     |
-| `image_time`              | boolean                       | always                                             | 6     |
-| `image_length`            | boolean                       | always                                             | 6     |
-| `image_lambda`            | boolean                       | always                                             | 6     |
-| `image_emission`          | boolean                       | always                                             | 6     |
-| `image_tau`               | boolean                       | always                                             | 6     |
-| `image_lambda_ave`        | boolean                       | `model_type = simulation`                          | 6     |
-| `image_emission_ave`      | boolean                       | `model_type = simulation`                          | 6     |
-| `image_tau_int`           | boolean                       | `model_type = simulation`                          | 6     |
+| Variable                  | Valid values                  | Required when                                             | Notes |
+| ------------------------- | ----------------------------- | --------------------------------------------------------- |:-----:|
+| `image_light`             | boolean                       | always                                                    | 1     |
+| `image_num_frequencies`   | positive integer              | always                                                    | 2     |
+| `image_frequency`         | positive floating point       | `image_num_frequencies = 1`                               | 2     |
+| `image_frequency_start`   | positive floating point       | `image_num_frequencies`&nbsp;&gt;&nbsp;1                  | 2     |
+| `image_frequency_end`     | positive floating point       | `image_num_frequencies`&nbsp;&gt;&nbsp;1                  | 2     |
+| `image_frequency_spacing` | `lin_freq`, `lin_wave`, `log` | `image_num_frequencies`&nbsp;&gt;&nbsp;1                  | 2     |
+| `image_normalization`     | `camera`, `infinity`          | always                                                    | 3     |
+| `image_polarization`      | boolean                       | `model_type = simulation` <br /> and `image_light = true` | 4     |
+| `image_rotation_split`    | boolean                       | `image_polarization = true`                               | 5     |
+| `image_time`              | boolean                       | always                                                    | 6     |
+| `image_length`            | boolean                       | always                                                    | 6     |
+| `image_lambda`            | boolean                       | always                                                    | 6     |
+| `image_emission`          | boolean                       | always                                                    | 6     |
+| `image_tau`               | boolean                       | always                                                    | 6     |
+| `image_lambda_ave`        | boolean                       | `model_type = simulation`                                 | 6     |
+| `image_emission_ave`      | boolean                       | `model_type = simulation`                                 | 6     |
+| `image_tau_int`           | boolean                       | `model_type = simulation`                                 | 6     |
 
 Notes:
 1. Determines if synchrotron light image(s) (unpolarized or polarized) should be produced.
@@ -359,12 +362,12 @@ Notes:
 
 These variables control what happens when problems arise during ray tracing.
 
-| Variable         | Valid values   | Required when                                          | Notes |
-| ---------------- | -------------- | ------------------------------------------------------ |:-----:|
-| `fallback_nan`   | boolean        | always                                                 | 1, 2  |
-| `fallback_rho`   | floating point | `fallback_nan = false` and `model_type = simulation`   | 2     |
-| `fallback_pgas`  | floating point | `fallback_nan = false` and `model_type = simulation`   | 2     |
-| `fallback_kappa` | floating point | `fallback_nan = false` and `plasma_model = code_kappa` | 2     |
+| Variable         | Valid values   | Required when                                                 | Notes |
+| ---------------- | -------------- | ------------------------------------------------------------- |:-----:|
+| `fallback_nan`   | boolean        | always                                                        | 1, 2  |
+| `fallback_rho`   | floating point | `fallback_nan = false` <br /> and `model_type = simulation`   | 2     |
+| `fallback_pgas`  | floating point | `fallback_nan = false` <br /> and `model_type = simulation`   | 2     |
+| `fallback_kappa` | floating point | `fallback_nan = false` <br /> and `plasma_model = code_kappa` | 2     |
 
 Notes:
 1. For `fallback_nan = true`, any fallback results in NaN for that ray, rather than a seemingly valid value. This may occur if a geodesic does not reach a satisfactory termination, or if a ray requires a sample that is off the simulation grid.
