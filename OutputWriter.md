@@ -16,8 +16,7 @@ The file format details are delegated to the remaining functions, most of which 
 - NumPy (.npy and .npz) data writer (`numpy_format.cpp`):
   - `WriteNpy`
   - `WriteNpz`
-  - `GenerateNpyFromArray`
-  - `GenerateNpyFromArray`
+  - `GenerateNpyFromArray` (2 versions)
 - ZIP formatter (`zip_format.cpp`):
   - `GenerateZIPLocalFileHeader`
   - `GenerateZIPCentralDirectoryHeader`
