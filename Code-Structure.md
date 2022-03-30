@@ -1,6 +1,6 @@
 For anyone seeking to modify Blacklight, or to fully understand what it is doing, here is an overview of the structure of the code.
 
-There are 5 primary classes (actually structs) that do all the work: [`InputReader`][InputReader], [`AthenaReader`][AthenaReader], [`GeodesicIntegrator`][GeodesicIntegrator], [`RadiationIntegrator`][RadiationIntegrator], and [`OutputWriter`][OutputWriter]. Each class will only have one instantiation in a given execution of the code, and each has only one or two functions intended to be called externally. The constructors and top-level functions are called in sequence by `main`:
+There are 5 primary classes (actually structs) that do all the work: [`InputReader`][InputReader], [`SimulationReader`][SimulationReader], [`GeodesicIntegrator`][GeodesicIntegrator], [`RadiationIntegrator`][RadiationIntegrator], and [`OutputWriter`][OutputWriter]. Each class will only have one instantiation in a given execution of the code, and each has only one or two functions intended to be called externally. The constructors and top-level functions are called in sequence by `main`:
 
 ```
 main(...)
@@ -8,11 +8,11 @@ main(...)
 ├→InputReader::Read()
 ├→GeodesicIntegrator::GeodesicIntegrator(...)
 ├→GeodesicIntegrator::Integrate()
-├→AthenaReader::AthenaReader(...)
+├→SimulationReader::SimulationReader(...)
 ├→RadiationIntegrator::RadiationIntegrator(...)
 ├→OutputWriter::OutputWriter(...)
 │   // Go through runs
-├──→AthenaReader::Read(...)
+├──→SimulationReader::Read(...)
 │     // Iterate with adaptive refinement
 ├────→RadiationIntegrator::Integrate(...)
 ├────→GeodesicIntegrator::AddGeodesics(...)
@@ -21,7 +21,7 @@ main(...)
 
 [`InputReader`][InputReader] processes the input file given as the only argument to the executable.
 
-[`AthenaReader`][AthenaReader], only really used when dealing with simulation data (`model_type = simulation` in the input file), reads the necessary Athena++ data from its [HDF5 (.athdf) format](https://github.com/PrincetonUniversity/athena/wiki/HDF5-Format).
+[`SimulationReader`][SimulationReader], only really used when dealing with simulation data (`model_type = simulation` in the input file), reads the necessary Athena++ or iharm3D data from an HDF5 file.
 
 [`GeodesicIntegrator`][GeodesicIntegrator] defines the camera and calculates the paths rays will take to the camera.
 
