@@ -31,7 +31,7 @@
 - [[Performance]]
 - [[Code Structure]]
   - [[InputReader]]
-  - [[AthenaReader]]
+  - [[SimulationReader]]
   - [[GeodesicIntegrator]]
   - [[RadiationIntegrator]]
   - [[OutputWriter]]
