@@ -1,6 +1,6 @@
-The class `AthenaReader` (`src/athena_reader/`) is responsible for reading [Athena++ HDF5 (.athdf) files](https://github.com/PrincetonUniversity/athena-public-version/wiki/HDF5-Format). It extracts the needed data &ndash; grid structure, coordinates, and cell-centered quantities &ndash; in order to hand that data to the [`RadiationIntegrator`](https://github.com/c-white/blacklight/wiki/RadiationIntegrator).
+The class `SimulationReader` (`src/simulation_reader/`) is responsible for reading [Athena++ (.athdf)](https://github.com/PrincetonUniversity/athena-public-version/wiki/HDF5-Format) and [iharm3D](https://github.com/AFD-Illinois/docs/wiki/GRMHD-Output-Format) HDF5 files. It extracts the needed data &ndash; grid structure, coordinates, and cell-centered quantities &ndash; in order to hand that data to the [`RadiationIntegrator`](https://github.com/c-white/blacklight/wiki/RadiationIntegrator).
 
-In order to avoid dependence on an HDF5 library, `AthenaReader` parses the file from scratch, and thus is particularly long and complex. Large but obscure sections of the [200-page HDF5 standard](https://portal.hdfgroup.org/display/HDF5/File+Format+Specification) are omitted, but the code nonetheless works on all .athdf files tested. The functions provided here should provide a practical roadmap for implementing an HDF5 *writer* without use of an external library.
+In order to avoid dependence on an HDF5 library, `SimulationReader` parses the file from scratch, and thus is particularly long and complex. Large but obscure sections of the [200-page HDF5 standard](https://portal.hdfgroup.org/display/HDF5/File+Format+Specification) are omitted, but the code nonetheless works on all files tested. The functions provided here should provide a practical roadmap for implementing an HDF5 *writer* without use of an external library.
 
 The only member function intended to be called externally is
 - `Read`
@@ -9,24 +9,30 @@ Other than `FormatFilename`, which accounts for Blacklight's input format for fi
 
 - Blacklight-specific functions (`athena_reader.cpp`):
   - `FormatFilename`
-  - `VerifyVariables`
+  - `VerifyVariablesAthena`
+  - `VerifyVariablesHarm`
+- Functions related to physical GRMHD quantities (`simulation_geometry.cpp`):
+  - `ConvertCoordinates`
+  - `ConvertPrimitives`
 - Functions for interpreting file-level HDF5 structure (`hdf5_format_structure.cpp`):
   - `ReadHDF5Superblock`
   - `ReadHDF5RootGroupSymbolTableEntry`
-  - `ReadHDF5RootHeap`
+  - `ReadHDF5Heap`
   - `ReadHDF5RootObjectHeader`
-  - `ReadHDF5Tree`
   - `ReadHDF5FloatAttribute`
 - Functions for reading HDF5 metadata describing arrays (`hdf5_format_metadata.cpp`):
   - `ReadHDF5DatasetHeaderAddress`
   - `ReadHDF5DataObjectHeader`
   - `ReadHDF5DataspaceDims`
 - HDF5 binary data readers (`hdf5_format_arrays.cpp`):
+  - `ReadHDF5StringArray`
   - `ReadHDF5IntArray`
-  - `ReadHDF5FloatArray`
+  - `ReadHDF5FloatArray` (2 versions)
+  - `ReadHDF5DoubleArray`
   - `SetHDF5StringArray`
   - `SetHDF5IntArray`
-  - `SetHDF5FloatArray`
+  - `SetHDF5FloatArray` (2 versions)
+  - `SetHDF5DoubleArray`
 
 The call structure for this class outlines the process of extracting data from an HDF5 file:
 
@@ -34,17 +40,17 @@ The call structure for this class outlines the process of extracting data from a
 Read()
 ├→ReadHDF5Superblock()
 │ └→ReadHDF5RootGroupSymbolTableEntry()
-├→ReadHDF5RootHeap()
+├→ReadHDF5Heap()
 ├→ReadHDF5RootObjectHeader()
 │ └→SetHDF5{Int|String}Array(...)  [multiple times]
 │   └→ReadHDF5DataspaceDims(...)
-├→ReadHDF5Tree()
 ├→ReadHDF5FloatAttribute()
 │ └→SetHDF5FloatArray(...)
-└→ReadHDF5{Int|Float}Array(...)  [multiple times]
+│   └→ReadHDF5DataspaceDims(...)
+└→ReadHDF5{String|Int|Float|Double}Array(...)  [multiple times]
   ├→ReadHDF5DatasetHeaderAddress(...)
   ├→ReadHDF5DataObjectHeader(...)
-  └→SetHDF5{Int|Float}Array(...)
+  └→SetHDF5{String|Int|Float|Double}Array(...)
     └→ReadHDF5DataspaceDims(...)
 ```
 
