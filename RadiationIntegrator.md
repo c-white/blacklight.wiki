@@ -34,7 +34,7 @@ The full list of internal functions is:
   - `EvaluateBlock`
 - Auxiliary functions for evaluating geometric quantities (`radiation_geometry.cpp`):
   - `RadialGeodesicCoordinate`
-  - `CKSToSKS`
+  - `ConvertFromCKS`
   - `CoordinateJacobian`
   - `CovariantGeodesicMetric`
   - `ContravariantGeodesicMetric`
