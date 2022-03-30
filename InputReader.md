@@ -16,6 +16,7 @@ Internal functions are all meant to assist in parsing the input file and interpr
 - Dedicated readers for Blacklight enums (`enum_readers.cpp`):
   - `ReadModelType`
   - `ReadOutputFormat`
+  - `ReadSimulationFormat`
   - `ReadCoordinates`
   - `ReadCamera`
   - `ReadRayTerminate`
