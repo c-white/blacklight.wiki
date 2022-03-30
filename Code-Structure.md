@@ -32,7 +32,7 @@ main(...)
 Each of the above classes is almost entirely self-contained. One class might read a large array belonging to another, in order to prevent unnecessary copying. The only other classes in the code are the simple exception and warning classes `BlacklightException` and `BlacklightWarning`, as well as a multidimensional `Array` class similar to but simpler than Athena++'s `AthenaArray`. These, together with some miscellaneous utility functions, are located in `src/utils/`.
 
 [InputReader]: https://github.com/c-white/blacklight/wiki/InputReader
-[AthenaReader]: https://github.com/c-white/blacklight/wiki/AthenaReader
+[SimulationReader]: https://github.com/c-white/blacklight/wiki/SimulationReader
 [GeodesicIntegrator]: https://github.com/c-white/blacklight/wiki/GeodesicIntegrator
 [RadiationIntegrator]: https://github.com/c-white/blacklight/wiki/RadiationIntegrator
 [OutputWriter]: https://github.com/c-white/blacklight/wiki/OutputWriter
