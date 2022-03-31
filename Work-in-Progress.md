@@ -1,4 +1,4 @@
-The primary features of Blacklight are now in place, and it is approaching a stable "release." Further improvements that might be considered if there is need include:
+The primary features of Blacklight are now in place. Further improvements that might be considered if there is need include:
 
 - Improve performance with large numbers of threads.
 - Add support for coordinates beyond modified Kerr&ndash;Schild for iharm3D.
