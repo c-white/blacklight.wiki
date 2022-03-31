@@ -2,7 +2,7 @@
 
 Blacklight takes a single command-line argument specifying an input file, which in turn contains everything the code needs to run.
 
-Input files are simple text files with `<variable> = <value>` syntax, one entry per line. Comments (`#`) are ignored, as are blank lines and extra spaces. The entries are grouped in the provided examples, but these associations do not matter. Except for certain rendering-related variables, whose names are determined by previous values, the order of entries does not matter. Input files need not have any particular name or extension.
+Input files are simple text files with `<variable> = <value>` syntax, one entry per line. Comments (`#`) are ignored, as are blank lines and extra spaces. The entries are grouped in the provided examples, but these associations do not matter. Except for certain variables related to renderings or adaptive ray tracing, whose names are determined by previous values, the order of entries does not matter. Input files need not have any particular name or extension.
 
 Specifying a variable the code does not recognize results in an error. Variables not used by the code can be omitted; an error will occur if and only if a necessary variable is unspecified. For example, none of the `formula_*` variables are used if `model_type` is set to `simulation`, so they can be either included or omitted, and they have no effect on the computation.
 
