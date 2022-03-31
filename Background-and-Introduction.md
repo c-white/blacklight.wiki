@@ -1,6 +1,6 @@
 ### Why use Blacklight?
 
-Blacklight is a tool for performing ray-tracing calculations in the curved spacetime near a black hole. It is designed primarily for generating optically-thin synchrotron images from GRMHD simulations made with Athena++.
+Blacklight is a tool for performing ray-tracing calculations in the curved spacetime near a black hole. It is designed primarily for generating optically thin synchrotron images from GRMHD simulations made with Athena++.
 
 While a number of GRMHD ray-tracing codes are already available, none of them currently work directly with Athena++ outputs. Moreover, only some of them are designed to work with mesh refinement in the simulation dumps or with Cartesian Kerr&ndash;Schild (as opposed to spherical Kerr&ndash;Schild or Boyer&ndash;Lindquist) coordinates, both of which Athena++ can employ and Blacklight can handle.
 
