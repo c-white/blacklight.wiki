@@ -5,7 +5,7 @@ In order to avoid dependence on an HDF5 library, `SimulationReader` parses the f
 The only member function intended to be called externally is
 - `Read`
 
-Other than `FormatFilename`, which accounts for Blacklight's input format for file names, and `VerifyVariables`, which checks that datasets with names appropriate for Athena++ GRMHD outputs are actually present in the file, the internal functions are largely generic tools for different components of an HDF5 file. They are:
+Other than `FormatFilename`, which accounts for Blacklight's input format for file names; `VerifyVariables*`, which check that datasets with names appropriate for GRMHD outputs are actually present in the file; and `Convert*`, which handle coordinate systems; the internal functions are largely generic tools for different components of an HDF5 file. They are:
 
 - Blacklight-specific functions (`athena_reader.cpp`):
   - `FormatFilename`
