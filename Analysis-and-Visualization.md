@@ -5,7 +5,7 @@ Several convenience scripts are included in the `scripts/` directory. These are 
 Any script can be run from the command line with `-h` to show a help message. In the tables below, positional command-line arguments are indicated as `<positional_variable>`, named arguments (usually optional) are indicated as `--<named_variable>`, and abbreviations for named arguments are indicated by `-<single_letter>`.
 
 The scripts are detailed in the sections below:
-- [`generate_mock_simulation.py`](#generating-mock-simulation-data), for generating Athena++ datasets to feed into Blacklight
+- [`generate_mock_simulation.py`](#generating-mock-simulation-data), for generating datasets to feed into Blacklight
 - [`calculate_flux.py`](#calculating-flux), for reporting the total fluxes of Stokes parameters in Blacklight outputs
 - [`plot_image.py`](#plotting-images), for plotting most 2D image quantities found in Blacklight outputs
 - [`plot_render.py`](#plotting-renderings), for plotting false-color renderings computed by Blacklight
@@ -14,7 +14,7 @@ The scripts are detailed in the sections below:
 
 ### Generating mock simulation data
 
-The script `generate_mock_simulation.py` creates a valid [Athena++ HDF5 (.athdf)](https://github.com/PrincetonUniversity/athena/wiki/HDF5-Format) output file. This is useful for exploring Blacklight's abilities without having Athena++ GRMHD data on hand. It can also be used to measure the effects of changing parameters in simple parameterized models of accretion flows. It is used in the [[Simulation]], [[Polarization]], [[Auxiliary Images]], [[Renderings]], [[True Colors]], and [[Adaptive Ray Tracing]] tutorials.
+The script `generate_mock_simulation.py` creates a valid [Athena++ HDF5 (.athdf)](https://github.com/PrincetonUniversity/athena/wiki/HDF5-Format), iharm3d, or harm3d output file. This is useful for exploring Blacklight's abilities without having GRMHD simulation data on hand. It can also be used to measure the effects of changing parameters in simple parameterized models of accretion flows. It is used in the [[Simulation]], [[Polarization]], [[Auxiliary Images]], [[Renderings]], [[True Colors]], and [[Adaptive Ray Tracing]] tutorials.
 
 The required input is
 
@@ -26,6 +26,7 @@ Optional inputs are
 
 | Variable                                                          | Type           | Description                                                                                                                                                               |
 | ----------------------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--format`                                                        | string         | `athdf` (default), `iharm3d`, `harm3d`, or `harm3d_ext` (not readable by Blacklight)                                                                                      |
 | `--r_min`, `--r_max`                                              | floating point | range of radial coordinate to cover                                                                                                                                       |
 | `--n_r`, `--n_th`, `n_ph`                                         | integer        | grid resolution in spherical coordinates                                                                                                                                  |
 | `--rho_amp`, `--rho_r_power`, `--rho_th_scale`, `--rho_floor`     | floating point | amplitude, radial power-law scaling, polar exponential scaling, and minimum for <var>&rho;</var>                                                                          |
@@ -39,6 +40,8 @@ Optional inputs are
 | `--pert_amp`                                                      | floating point | amplitude of density and temperature perturbations                                                                                                                        |
 | `--pert_n_r`, `--pert_n_th`                                       | floating point | numbers of perturbation wavelengths in radial and polar directions                                                                                                        |
 | `--pert_n_ph`                                                     | integer        | number of perturbation wavelengths in azimuthal direction                                                                                                                 |
+
+`harm3d_ext` is an extended version of `harm3d` containing redundant data. This legacy format is not supported by Blacklight, but may be supported by other ray-tracing codes and so is provided to facilitate comparison.
 
 ### Calculating flux
 
