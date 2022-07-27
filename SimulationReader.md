@@ -1,4 +1,4 @@
-The class `SimulationReader` (`src/simulation_reader/`) is responsible for reading [Athena++ (.athdf)](https://github.com/PrincetonUniversity/athena-public-version/wiki/HDF5-Format) and [iharm3D](https://github.com/AFD-Illinois/docs/wiki/GRMHD-Output-Format) HDF5 files. It extracts the needed data &ndash; grid structure, coordinates, and cell-centered quantities &ndash; in order to hand that data to the [`RadiationIntegrator`](https://github.com/c-white/blacklight/wiki/RadiationIntegrator).
+The class `SimulationReader` (`src/simulation_reader/`) is responsible for reading [Athena++ (.athdf)](https://github.com/PrincetonUniversity/athena-public-version/wiki/HDF5-Format) HDF5 files, [iharm3D](https://github.com/AFD-Illinois/docs/wiki/GRMHD-Output-Format) HDF5 files, and legacy harm3d ascii/binary files. It extracts the needed data &ndash; grid structure, coordinates, and cell-centered quantities &ndash; in order to hand that data to the [`RadiationIntegrator`](https://github.com/c-white/blacklight/wiki/RadiationIntegrator).
 
 In order to avoid dependence on an HDF5 library, `SimulationReader` parses the file from scratch, and thus is particularly long and complex. Large but obscure sections of the [200-page HDF5 standard](https://portal.hdfgroup.org/display/HDF5/File+Format+Specification) are omitted, but the code nonetheless works on all files tested. The functions provided here should provide a practical roadmap for implementing an HDF5 *writer* without use of an external library.
 
@@ -13,7 +13,8 @@ Other than `FormatFilename`, which accounts for Blacklight's input format for fi
   - `VerifyVariablesHarm`
 - Functions related to physical GRMHD quantities (`simulation_geometry.cpp`):
   - `ConvertCoordinates`
-  - `ConvertPrimitives`
+  - `ConvertPrimitives3`
+  - `ConvertPrimitives4`
 - Functions for interpreting file-level HDF5 structure (`hdf5_format_structure.cpp`):
   - `ReadHDF5Superblock`
   - `ReadHDF5RootGroupSymbolTableEntry`
