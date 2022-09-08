@@ -347,16 +347,20 @@ These variables determine which regions of the domain should be "cut" in the sen
 | `cut_omit_far`         | boolean                                   | always                    | 3     |
 | `cut_omit_in`          | floating point                            | always                    | 4     |
 | `cut_omit_out`         | floating point                            | always                    | 4     |
-| `cut_plane`            | boolean                                   | always                    | 5     |
-| `cut_plane_origin`     | comma-separated triple of floating points | `cut_plane = true`        | 5     |
-| `cut_plane_normal`     | comma-separated triple of floating points | `cut_plane = true`        | 5     |
+| `cut_midplane_theta`   | floating point                            | always                    | 5     |
+| `cut_midplane_z`       | floating point                            | always                    | 6     |
+| `cut_plane`            | boolean                                   | always                    | 7     |
+| `cut_plane_origin`     | comma-separated triple of floating points | `cut_plane = true`        | 7     |
+| `cut_plane_normal`     | comma-separated triple of floating points | `cut_plane = true`        | 7     |
 
 Notes:
 1. If a `cut_*_min` value is nonnegative and the corresponding simulation value (in CGS) at the sample point is less than the cutoff, the sample is cut.
 2. If a `cut_*_max` value is nonnegative and the corresponding simulation value (in CGS) at the sample point is greater than the cutoff, the sample is cut. `cut_sigma_max = 1.0` is a common choice in the literature.
 3. Given the plane passing through the origin with normal pointing to the camera, cut points on one or the other side of the plane.
 4. If nonnegative, points strictly inside or outside the sphere of the given radius are cut. Radii are in gravitational units.
-5. With `cut_plane = true`, points on one side of a specified plane are cut. The plane is defined by origin `cut_plane_origin` and normal (on the side of cut points) `cut_plane_normal`. Quantities are specified in Cartesian coordinates in gravitational units.
+5. If positive, points more than this many degrees off the midplane are cut. If negative, points less than this many degrees off the midplane are cut.
+6. If positive, points more than this distance off the midplane are cut. If negative, points less than this distance off the midplane are cut. Distances are in gravitational units.
+7. With `cut_plane = true`, points on one side of a specified plane are cut. The plane is defined by origin `cut_plane_origin` and normal (on the side of cut points) `cut_plane_normal`. Quantities are specified in Cartesian coordinates in gravitational units.
 
 ### Fallback parameters
 
