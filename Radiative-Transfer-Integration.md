@@ -89,4 +89,8 @@ Let the Cartesian (Kerr&ndash;Schild or Minkowski as appropriate) coordinates of
 
 Let <var>r</var> be the radial coordinate (Kerr&ndash;Schild or Minkowski as appropriate) of a location. If `cut_omit_in`&nbsp;&ge;&nbsp;0 and <var>r</var>&nbsp;&lt;&nbsp;`cut_omit_in`, or if `cut_omit_out`&nbsp;&ge;&nbsp;0 and <var>r</var>&nbsp;&gt;&nbsp;`cut_omit_out`, the location is excluded.
 
+Let <var>&theta;</var> be the polar coordinate of a location. If |<var>&theta;</var>-<var>&pi;</var>/2|&nbsp;&gt;&nbsp;`cut_midplane_theta`&nbsp;&gt;&nbsp;0, or if |<var>&theta;</var>-<var>&pi;</var>/2|&nbsp;&lt;&nbsp;`cut_midplane_theta`&nbsp;&lt;&nbsp;0, the location is excluded.
+
+Let <var>z</var> be the vertical coordinate of a location. If |<var>z</var>|&nbsp;&gt;&nbsp;`cut_midplane_z`&nbsp;&gt;&nbsp;0, or if |<var>z</var>|&nbsp;&lt;&nbsp;`cut_midplane_z`&nbsp;&lt;&nbsp;0, the location is excluded.
+
 If `cut_omit_plane = true` then any location with (<var>x</var>&nbsp;&minus;&nbsp;<var>x</var><sub>o</sub>)&nbsp;<var>x</var><sub>n</sub>&nbsp;+&nbsp;(<var>y</var>&nbsp;&minus;&nbsp;<var>y</var><sub>o</sub>)&nbsp;<var>y</var><sub>n</sub>&nbsp;+&nbsp;(<var>z</var>&nbsp;&minus;&nbsp;<var>z</var><sub>o</sub>)&nbsp;<var>z</var><sub>n</sub>&nbsp;&lt;&nbsp;0 is excluded. `cut_plane_origin` sets <var>x</var><sub>o</sub>, <var>y</var><sub>o</sub>, and <var>z</var><sub>o</sub>, and `cut_plane_normal` sets <var>x</var><sub>n</sub>, <var>y</var><sub>n</sub>, and <var>z</var><sub>n</sub>. This is a generalization of `cut_omit_near`  and `cut_omit_far`.
