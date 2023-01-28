@@ -16,6 +16,8 @@ A polarized image is produced if `image_light = true` and `image_polarization = 
 
 Blacklight uses the polarization convention that positive Q corresponds to a vertical electric field at the camera, negative Q is horizontal, positive U runs from upper left to bottom right, and negative U runs from upper right to bottom left. The standard electric-vector position angle `atan2(U, Q) / 2.0` is measured counterclockwise from the up direction. Positive V corresponds to the electromagnetic field rotating counterclockwise over time as seen by the observer. This agrees with [2021 ApJL 910 L13](https://doi.org/10.3847/2041-8213/abe4de), for example. Note that a given feature in an image will have its Q and U values rotated as the `camera_rotation` parameter is varied.
 
+The most commonly used formula for relativistic Faraday rotation due to thermal electrons traces back to [2016 MNRAS 462 115](https://doi.org/10.1093/mnras/stw1526), equation (B14). Note the relativistic correction factor has the wrong asymptotic behavior in the low-temperature limit. Blacklight ensures this becomes unity in that limit, as it should.
+
 The polarized transfer equation is solved in the manner presented in [2018 MNRAS 475 43](https://doi.org/10.1093/mnras/stx3162). That is, the equation is written as both\
 &emsp;d<var>S</var><sub><var>A</var></sub>/d<var>&lambda;</var> = <var>J</var><sub><var>A</var></sub> &minus; <var>M</var><sub><var>AB</var></sub> <var>S</var><sub><var>B</var></sub> + (spacetime curvature terms)\
 and\
