@@ -207,6 +207,7 @@ These variables determine what images (real light or auxiliary quantities) are p
 | `image_lambda_ave`        | boolean                       | `model_type = simulation`                                 | 6     |
 | `image_emission_ave`      | boolean                       | `model_type = simulation`                                 | 6     |
 | `image_tau_int`           | boolean                       | `model_type = simulation`                                 | 6     |
+| `image_crossings`         | boolean                       | always                                                    | 6     |
 
 Notes:
 1. Determines if synchrotron light image(s) (unpolarized or polarized) should be produced.
