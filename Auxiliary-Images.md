@@ -18,6 +18,7 @@ image_tau          = true
 image_lambda_ave   = true
 image_emission_ave = true
 image_tau_int      = true
+image_crossings    = true
 ```
 
 We can now run the code:
@@ -25,7 +26,7 @@ We can now run the code:
 bin/blacklight input/example_simulation.input
 ```
 
-The file `output/auxiliary.npz` contains 26 2D arrays of values. The plotting script can access these via the `-n` argument. We will show some of them for illustration.
+The file `output/auxiliary.npz` contains 27 2D arrays of values. The plotting script can access these via the `-n` argument. We will show some of them for illustration.
 
 ### Quantities that measure geometry
 
@@ -45,6 +46,13 @@ scripts/plot_image.py output/auxiliary.npz plots/aux_length.png -a rg -n length
 [<img src="images/aux_length.png" alt="image of length" width="50%">](images/aux_length.png)
 
 `time` and `length` are independent of frequency, while `lambda` scales with frequency. In this latter case, if multiple frequencies are used, the array will have a leading dimension indexing frequency, and the plotting script will need to be told (via the `-f` parameter`) which 2D slice to plot.
+
+Another quantity of interest is `crossings`. This measures the number of times a geodesic crosses the plane passing through the origin and orthogonal to the camera's line of sight. That is, this reports the order of the photon ring seen in a given pixel. This can be visualized with
+```
+scripts/plot_image.py output/auxiliary.npz plots/aux_crossings.png -a rg -n crossings
+```
+
+[<img src="images/aux_crossings.png" alt="image of plane crossings" width="50%">](images/aux_crossings.png)
 
 ### Quantities that measure light
 
