@@ -58,7 +58,7 @@ scripts/plot_image.py output/auxiliary.npz plots/aux_crossings.png -a rg -n cros
 
 Blacklight can measure total unpolarized emission along each ray, neglecting absorption, storing the result in `emission`.
 
-Another very useful quantity is optical depth, which essentially measure absorption without emission, stored in `tau`. Like with `lamdba`, these quantities are frequency dependent. We can plot optical depth via
+Another very useful quantity is optical depth, which essentially measures absorption without emission, stored in `tau`. Like with `lamdba`, these quantities are frequency dependent. We can plot optical depth via
 ```
 scripts/plot_image.py output/auxiliary.npz plots/aux_tau.png -a rg -n tau
 ```
