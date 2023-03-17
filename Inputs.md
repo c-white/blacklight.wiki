@@ -32,7 +32,7 @@ These miscellaneous variables control the code at a high level.
 | `num_threads` | positive integer        | always        | 2     |
 
 Notes:
-1. A value of `simulation` will load Athena++ or Harm data from file. A value of `formula` will instead ray trace through a parameterized physical scenario.
+1. A value of `simulation` will load Athena++, AthenaK, or Harm data from file. A value of `formula` will instead ray trace through a parameterized physical scenario.
 2. The parallel parts of the computation will be run on this many threads, regardless of environment variables like `OMP_NUM_THREADS`. Note this is shared-memory parallelism; Blacklight does not currently support parallelizing across nodes with MPI.
 
 ### Output parameters
@@ -72,34 +72,34 @@ Notes:
 
 These variables specify what data file to read, and they also tell Blacklight critical information about the data being read that is not contained within the file itself.
 
-| Variable                  | Valid values                          | Required when                                                      | Notes   |
-| ------------------------- | ------------------------------------- | ------------------------------------------------------------------ |:-------:|
-| `simulation_format`       | `athena`, `iharm3d`, `harm3d`         | `model_type = simulation`                                          | 1.      |
-| `simulation_file`         | string                                | `model_type = simulation`                                          | 2, 3, 4 |
-| `simulation_multiple`     | boolean                               | `model_type = simulation`                                          | 5       |
-| `simulation_start`        | nonnegative integer                   | `simulation_multiple = true`                                       | 5       |
-| `simulation_end`          | nonnegative integer                   | `simulation_multiple = true`                                       | 5       |
-| `simulation_coord`        | `sks`, `cks`, `mks`                   | `model_type = simulation`                                          | 6       |
-| `simulation_a`            | floating point in (&minus;1,&nbsp;+1) | `model_type = simulation`                                          | 7       |
-| `simulation_m_msun`       | positive floating point               | `model_type = simulation`                                          | 8       |
-| `simulation_rho_cgs`      | positive floating point               | `model_type = simulation`                                          | 9       |
-| `simulation_kappa_name`   | string                                | `plasma_model = code_kappa`                                        | 10      |
-| `simulation_interp`       | boolean                               | `model_type = simulation`                                          | 11      |
-| `simulation_block_interp` | boolean                               | `simulation_format = athena` <br /> and `simulation_interp = true` | 12      |
+| Variable                  | Valid values                             | Required when                                                                                                | Notes   |
+| ------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------ |:-------:|
+| `simulation_format`       | `athena`, `athenak`, `iharm3d`, `harm3d` | `model_type = simulation`                                                                                    | 1       |
+| `simulation_file`         | string                                   | `model_type = simulation`                                                                                    | 2, 3, 4 |
+| `simulation_multiple`     | boolean                                  | `model_type = simulation`                                                                                    | 5       |
+| `simulation_start`        | nonnegative integer                      | `simulation_multiple = true`                                                                                 | 5       |
+| `simulation_end`          | nonnegative integer                      | `simulation_multiple = true`                                                                                 | 5       |
+| `simulation_coord`        | `sks`, `cks`, `mks`                      | `model_type = simulation`                                                                                    | 6       |
+| `simulation_a`            | floating point in (&minus;1,&nbsp;+1)    | `model_type = simulation`                                                                                    | 7       |
+| `simulation_m_msun`       | positive floating point                  | `model_type = simulation`                                                                                    | 8       |
+| `simulation_rho_cgs`      | positive floating point                  | `model_type = simulation`                                                                                    | 9       |
+| `simulation_kappa_name`   | string                                   | `plasma_model = code_kappa`                                                                                  | 10      |
+| `simulation_interp`       | boolean                                  | `model_type = simulation`                                                                                    | 11      |
+| `simulation_block_interp` | boolean                                  | (`simulation_format = athena` <br /> or `simulation_format = athenak`) <br /> and `simulation_interp = true` | 12      |
 
 Notes:
-1. Indicates file matches the [Athena++ .athdf format](https://github.com/PrincetonUniversity/athena/wiki/HDF5-Format), the [iharm3D format](https://github.com/AFD-Illinois/docs/wiki/GRMHD-Output-Format), or a modified version of an older Harm format.
-2. Name of file(s) to read containing Athena++ or Harm data. For `simulation_multiple = true`, this string should contain a substring `{d}` or `{<n>d}`, where <var>n</var> is a positive integer. Each simulation file's name will be obtained by replacing the substring with integers from `simulation_start` to `simulation_end` inclusive, zero padding in the latter format to have a total length of <var>n</var>.
-3. Each Athena++ file must contain the hydrodynamical primitives (<var>&rho;</var>, "rho"; <var>p</var><sub>gas</sub>, "press"; <var>u</var><sup><var>i'</var></sup>, "vel1", "vel2", "vel3"; and <var>&kappa;</var>, as specified in `simulation_kappa_name`, if appropriate) and cell-centered magnetic fields (<var>B</var><sup><var>i</var></sup>, "Bcc1", "Bcc2", "Bcc3"). This is obtained by setting `output<n>/file_type = hdf5` and `output<n>/variable = prim` when running Athena++ with GRMHD (configured with `-g -b`). Static and adaptive mesh refinement of Athena++ data is supported.
+1. Indicates file matches the [Athena++ .athdf format](https://github.com/PrincetonUniversity/athena/wiki/HDF5-Format), the AthenaK format, the [iharm3D format](https://github.com/AFD-Illinois/docs/wiki/GRMHD-Output-Format), or a modified version of an older Harm format.
+2. Name of file(s) to read containing Athena++, AthenaK, or Harm data. For `simulation_multiple = true`, this string should contain a substring `{d}` or `{<n>d}`, where <var>n</var> is a positive integer. Each simulation file's name will be obtained by replacing the substring with integers from `simulation_start` to `simulation_end` inclusive, zero padding in the latter format to have a total length of <var>n</var>.
+3. Each Athena++ file must contain the hydrodynamical primitives (<var>&rho;</var>, "rho"; <var>p</var><sub>gas</sub>, "press"; <var>u</var><sup><var>i'</var></sup>, "vel1", "vel2", "vel3"; and <var>&kappa;</var>, as specified in `simulation_kappa_name`, if appropriate) and cell-centered magnetic fields (<var>B</var><sup><var>i</var></sup>, "Bcc1", "Bcc2", "Bcc3"). This is obtained by setting `output<n>/file_type = hdf5` and `output<n>/variable = prim` when running Athena++ with GRMHD (configured with `-g -b`). Static and adaptive mesh refinement of Athena++ data is supported. AthenaK is the same, with variable names "dens", "eint", "velx", "vely", "velz", "bcc1", "bcc2", and "bcc3".
 4. Each iharm3D file must contain the cell-centered variables <var>&rho;</var> ("RHO"); <var>u</var><sub>gas</sub> ("UU"); <var>u</var><sup><var>i'</var></sup> ("U1", "U2", "U3"); <var>B</var><sup><var>i</var></sup> ("B1", "B2", "B3"); and <var>&kappa;</var>, as specified in `simulation_kappa_name`, if appropriate.
 5. If `simulation_multiple = true`, then files numbered `simulation_start` to `simulation_end` inclusive are used.
 6. Coordinates used for the simulation, either spherical Kerr&ndash;Schild or Cartesian Kerr&ndash;Schild (for Athena++), or else modified (spherical) Kerr&ndash;Schild (for Harm). Other coordinate systems are currently not supported.
 7. Dimensionless spin <var>a</var> of the black hole.
 8. Black hole mass in solar masses.
-9. Unit code density in g&nbsp;cm<sup>-3</sup>; that is, the physical density of the fluid where Athena++ says the density is 1.0. This parameter sets the scale of the scale-free simulation, and in general will need to be adjusted to match a given flux once all other parameters are set.
+9. Unit code density in g&nbsp;cm<sup>-3</sup>; that is, the physical density of the fluid where Athena says the density is 1.0. This parameter sets the scale of the scale-free simulation, and in general will need to be adjusted to match a given flux once all other parameters are set.
 10. Name of variable in data file containing electron entropy <var>&kappa;</var>, where <var>s</var>&nbsp;=&nbsp;<var>k</var><sub>B</sub>&nbsp;log&nbsp;<var>&kappa;</var>. For  example, the passive scalar primitives in Athena++ are named `r0`, `r1`, etc.
 11. If `simulation_interp = true`, then the grid will be sampled onto rays via trilinear interpolation from the six adjacent cell centers. This can help smooth artifacts (usually more visually apparent than numerically impactful) imprinted by tracing through a coarse grid near the camera.
-12. Athena++ data is saved in its native domain decomposition. With `simulation_block_interp = false`, sampling a point that lands inside a block of cells but outside the range of cell centers in one or more dimensions will result in extrapolation rather than interpolation in those dimensions. With `simulation_block_interp = true`, data from adjacent blocks (which may be at different refinement levels) is used to interpolate the point. **Warning:** Setting this value to true can lead to extremely expensive interpolation that dominates all other computation.
+12. Athena data is saved in its native domain decomposition. With `simulation_block_interp = false`, sampling a point that lands inside a block of cells but outside the range of cell centers in one or more dimensions will result in extrapolation rather than interpolation in those dimensions. With `simulation_block_interp = true`, data from adjacent blocks (which may be at different refinement levels) is used to interpolate the point. **Warning:** Setting this value to true can lead to extremely expensive interpolation that dominates all other computation.
 
 ### Formula parameters
 
